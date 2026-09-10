@@ -10,3 +10,10 @@ Feature: Job Application
     Given I access the offers list page
     When I apply
     Then I should receive a mail with offerer info
+
+  @wip
+  Scenario: A candidate cannot apply twice for the same job offer
+    Given I access the offers list page
+    When I apply
+    And I apply for the same job offer again
+    Then I should be informed that I have already applied for this offer
