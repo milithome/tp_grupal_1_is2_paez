@@ -13,6 +13,9 @@ end
 When(/^I apply$/) do
   click_link 'Apply'
   fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
+  fill_in('job_application_form[applicant_name]', with: 'John')
+  fill_in('job_application_form[applicant_surname]', with: 'Smith')
+  fill_in('job_application_form[applicant_birthdate]', with: '2005-08-09')
   click_button('Apply')
 end
 
