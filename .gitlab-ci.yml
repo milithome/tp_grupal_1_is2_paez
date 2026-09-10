@@ -35,5 +35,3 @@ job_deploy_staging:
   only:
     - render
 
-DEPLOY_STAGING_URL=https://api.render.com/deploy/srv-dah9l9jl550s73e64av0?
-DEPLOY_STAGING_PARAMS=key=WB-QCbPGdh8
