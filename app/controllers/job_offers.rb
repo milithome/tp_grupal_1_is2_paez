@@ -43,11 +43,20 @@ JobVacancy::App.controllers :job_offers do
     applicant_surname = params[:job_application_form][:applicant_surname]
     applicant_birthdate = params[:job_application_form][:applicant_birthdate]
     applicant_email = params[:job_application_form][:applicant_email]
-    @job_application = JobApplication.create_for(applicant_name, applicant_surname, applicant_birthdate,
-                                                 applicant_email, @job_offer)
-    @job_application.process
-    flash[:success] = 'Contact information sent.'
-    redirect '/job_offers'
+
+    if [applicant_name, applicant_surname, applicant_birthdate, applicant_email].any? do |value|
+         value.to_s.strip.empty?
+       end
+      @job_application = JobApplicationForm.new
+      flash.now[:error] = 'Empty fields are not allowed.'
+      render 'job_offers/apply'
+    else
+      @job_application = JobApplication.create_for(applicant_name, applicant_surname, applicant_birthdate,
+                                                   applicant_email, @job_offer)
+      @job_application.process
+      flash[:success] = 'Contact information sent.'
+      redirect '/job_offers'
+    end
   end
 
   post :create do
