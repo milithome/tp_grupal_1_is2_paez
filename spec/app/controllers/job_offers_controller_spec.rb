@@ -20,4 +20,34 @@ describe 'JobOffersController' do
       get '/job_offers/new', {}, signed_in_session
     end
   end
+
+  describe 'post :apply' do
+    let(:job_offer) { instance_double(JobOffer) }
+    let(:job_application) { instance_double(JobApplication, process: nil) }
+
+    let(:application_params) do
+      {
+        applicant_name: 'John',
+        applicant_surname: 'Smith',
+        applicant_birthdate: '2005-08-09',
+        applicant_email: 'applicant@test.com'
+      }
+    end
+
+    before(:each) do
+      job_offer_repository = instance_double(JobOfferRepository)
+      allow(JobOfferRepository).to receive(:new).and_return(job_offer_repository)
+      allow(job_offer_repository).to receive(:find)
+        .with('1')
+        .and_return(job_offer)
+    end
+
+    it 'should create an application with applicant information' do
+      allow(JobApplication).to receive(:create_for)
+        .with('John', 'Smith', '2005-08-09', 'applicant@test.com', job_offer)
+        .and_return(job_application)
+
+      post '/job_offers/apply/1', { job_application_form: application_params }, signed_in_session
+    end
+  end
 end
