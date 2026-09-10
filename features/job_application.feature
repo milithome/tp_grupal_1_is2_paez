@@ -11,7 +11,6 @@ Feature: Job Application
     When I apply
     Then I should receive a mail with offerer info
 
-  @wip
   Scenario: A candidate cannot apply twice for the same job offer
     Given I access the offers list page
     When I apply

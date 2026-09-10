@@ -10,7 +10,7 @@ Sequel.migration do
       Date :created_on
       Date :updated_on
 
-      index [:job_offer_id, :applicant_email], unique: true
+      index %i[job_offer_id applicant_email], unique: true
     end
   end
 
