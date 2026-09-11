@@ -65,5 +65,11 @@ describe JobApplicationRepository do
         repository.already_applied?('other@example.com', job_offer)
       ).to be false
     end
+
+    it 'returns true when the email differs only in letter casing' do
+      expect(
+        repository.already_applied?('JUAN@EXAMPLE.COM', job_offer)
+      ).to be true
+    end
   end
 end

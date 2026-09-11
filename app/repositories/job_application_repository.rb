@@ -8,8 +8,9 @@ class JobApplicationRepository < BaseRepository
 
   def already_applied?(email, job_offer)
     dataset.where(
-      applicant_email: email,
       job_offer_id: job_offer.id
+    ).where(
+      Sequel.function(:lower, :applicant_email) => email.downcase
     ).any?
   end
 

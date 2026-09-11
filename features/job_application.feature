@@ -18,7 +18,6 @@ Feature: Job Application
     And I apply for the same job offer with email "applicant@test.com"
     Then I should be informed that I have already applied for this offer
 
-  @wip
   Scenario: A candidate cannot apply twice using the same email with different letter casing
     Given I access the offers list page
     When I apply with email "applicant@test.com"
