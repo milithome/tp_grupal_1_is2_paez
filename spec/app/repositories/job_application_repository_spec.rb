@@ -52,24 +52,45 @@ describe JobApplicationRepository do
   end
 
   describe '#already_applied?' do
-    before(:each) { repository.save(application) }
+    context 'when an applicant already applied' do
+      before(:each) { repository.save(application) }
 
-    it 'returns true when the email already applied to the offer' do
-      expect(
-        repository.already_applied?('juan@example.com', job_offer)
-      ).to be true
+      it 'returns true when the email already applied to the offer' do
+        expect(
+          repository.already_applied?('juan@example.com', job_offer)
+        ).to be true
+      end
+
+      it 'returns false when the email did not apply to the offer' do
+        expect(
+          repository.already_applied?('other@example.com', job_offer)
+        ).to be false
+      end
+
+      it 'returns true when the email differs only in letter casing' do
+        expect(
+          repository.already_applied?('JUAN@EXAMPLE.COM', job_offer)
+        ).to be true
+      end
     end
 
-    it 'returns false when the email did not apply to the offer' do
-      expect(
-        repository.already_applied?('other@example.com', job_offer)
-      ).to be false
-    end
+    context 'when an applicant email is stored in uppercase' do
+      before(:each) do
+        uppercase_email_application = JobApplication.create_for(
+          'Jose',
+          'Smith',
+          '1990-01-15',
+          'JOSE@EXAMPLE.COM',
+          job_offer
+        )
+        repository.save(uppercase_email_application)
+      end
 
-    it 'returns true when the email differs only in letter casing' do
-      expect(
-        repository.already_applied?('JUAN@EXAMPLE.COM', job_offer)
-      ).to be true
+      it 'returns true when the received email is lowercase' do
+        expect(
+          repository.already_applied?('jose@example.com', job_offer)
+        ).to be true
+      end
     end
   end
 end
