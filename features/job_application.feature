@@ -11,7 +11,6 @@ Feature: Job Application
     When I apply
     Then I should receive a mail with offerer info
 
-
   Scenario: A candidate cannot apply twice using the same exact email
     Given I access the offers list page
     When I apply with email "applicant@test.com"
@@ -22,7 +21,13 @@ Feature: Job Application
     Given I access the offers list page
     When I apply with email "applicant@test.com"
     And I apply for the same job offer with email "APPLICANT@TEST.COM"
-    Then I should be informed that I have already applied for this offer 
+    Then I should be informed that I have already applied for this offer
+
+  @wip
+  Scenario: A candidate cannot apply with an invalid email format
+    Given I access the offers list page
+    When I apply with email "applicant@123"
+    Then I should be informed that email is not valid
 
 
 
