@@ -23,10 +23,9 @@ Feature: Job Application
     And I apply for the same job offer with email "APPLICANT@TEST.COM"
     Then I should be informed that I have already applied for this offer
 
-  @wip
   Scenario: A candidate cannot apply with an invalid email format
     Given I access the offers list page
-    When I apply with email "applicant@123"
+    When I apply with email "invalid-email"
     Then I should be informed email is not valid
 
 

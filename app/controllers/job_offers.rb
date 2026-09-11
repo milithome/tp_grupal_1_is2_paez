@@ -63,6 +63,12 @@ JobVacancy::App.controllers :job_offers do
       flash[:success] = 'Contact information sent.'
       redirect '/job_offers'
     end
+  rescue ActiveModel::ValidationError => e
+    if e.model.errors[:applicant_email].include?('is invalid')
+      render_job_application_error('The email entered is invalid.')
+    else
+      render_job_application_error(e.model.errors.full_messages.first)
+    end
   end
 
   post :create do
