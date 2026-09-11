@@ -39,11 +39,36 @@ JobVacancy::App.controllers :job_offers do
 
   post :apply, with: :offer_id do
     @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    applicant_email = params[:job_application_form][:applicant_email]
-    @job_application = JobApplication.create_for(applicant_email, @job_offer)
-    @job_application.process
-    flash[:success] = 'Contact information sent.'
-    redirect '/job_offers'
+    job_application_repository = JobApplicationRepository.new
+    application_params = job_application_params
+
+    if application_params.values.any? do |value|
+      value.to_s.strip.empty?
+    end
+      render_job_application_error('Empty fields are not allowed.')
+    elsif job_application_repository.already_applied?(application_params[:applicant_email], @job_offer)
+      render_job_application_error('You have already applied for this offer.')
+    else
+      @job_application = JobApplication.create_for(
+        application_params[:applicant_name],
+        application_params[:applicant_surname],
+        application_params[:applicant_birthdate],
+        application_params[:applicant_email],
+        @job_offer
+      )
+
+      job_application_repository.save(@job_application)
+      @job_application.process
+
+      flash[:success] = 'Contact information sent.'
+      redirect '/job_offers'
+    end
+  rescue ActiveModel::ValidationError => e
+    if e.model.errors[:applicant_email].include?('is invalid')
+      render_job_application_error('The email entered is invalid.')
+    else
+      render_job_application_error(e.model.errors.full_messages.first)
+    end
   end
 
   post :create do

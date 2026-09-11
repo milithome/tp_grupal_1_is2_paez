@@ -10,3 +10,23 @@ Feature: Job Application
     Given I access the offers list page
     When I apply
     Then I should receive a mail with offerer info
+
+  Scenario: A candidate cannot apply twice using the same exact email
+    Given I access the offers list page
+    When I apply with email "applicant@test.com"
+    And I apply for the same job offer with email "applicant@test.com"
+    Then I should be informed that I have already applied for this offer
+
+  Scenario: A candidate cannot apply twice using the same email with different letter casing
+    Given I access the offers list page
+    When I apply with email "applicant@test.com"
+    And I apply for the same job offer with email "APPLICANT@TEST.COM"
+    Then I should be informed that I have already applied for this offer
+
+  Scenario: A candidate cannot apply with an invalid email format
+    Given I access the offers list page
+    When I apply with email "invalid-email"
+    Then I should be informed email is not valid
+
+
+
