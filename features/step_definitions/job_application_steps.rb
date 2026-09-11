@@ -52,3 +52,7 @@ end
 Then(/^I should be informed that I have already applied for this offer$/) do
   page.should have_content('You have already applied for this offer.')
 end
+
+Then(/^I should be informed email is not valid$/) do
+  page.should have_content('The email entered is invalid.')
+end
