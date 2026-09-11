@@ -9,6 +9,10 @@ class JobApplication
             :applicant_birthdate, :applicant_email,
             :job_offer, presence: true
 
+  validates :applicant_email,
+            format: { with: URI::MailTo::EMAIL_REGEXP },
+            allow_blank: true
+
   def initialize(data = {})
     @id = data[:id]
     @applicant_name = data[:applicant_name]

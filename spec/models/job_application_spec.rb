@@ -42,6 +42,12 @@ describe JobApplication do
         described_class.create_for('John', 'Smith', '2005-08-09', 'applicant@test.com', nil)
       end
     end
+
+    it 'should be invalid when email format is invalid' do
+      check_validation(:applicant_email, 'Applicant email is invalid') do
+        described_class.create_for('John', 'Smith', '2005-08-09', 'invalid-email', job_offer)
+      end
+    end
   end
 
   describe 'create_for' do
