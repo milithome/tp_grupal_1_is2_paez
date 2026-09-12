@@ -13,3 +13,8 @@ Feature: Job Offers Applicants
     And I view the applicants to the "Web Programmer" offer
     Then I should see the applicant's details
 
+  @wip
+  Scenario: View an offer with no applicants
+    When I access my offers
+    And I view the applicants to the "Web Programmer" offer
+    Then I should be informed that there are no applicants
