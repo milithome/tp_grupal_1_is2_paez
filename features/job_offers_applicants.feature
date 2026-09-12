@@ -7,7 +7,6 @@ Feature: Job Offers Applicants
     Given I am logged in as job offerer
     And only a "Web Programmer" offer exists in the offers list
 
-  @wip
   Scenario: View applicants to an offer
     Given an applicant has applied to the "Web Programmer" offer
     When I access my offers
