@@ -13,6 +13,19 @@ class JobApplication
             format: { with: URI::MailTo::EMAIL_REGEXP },
             allow_blank: true
 
+  validate :adult?
+
+  def adult?
+    return if applicant_birthdate.nil? || applicant_birthdate.strip.empty?
+
+    date_provider = JobVacancy::App.settings.date_provider
+    current_date = date_provider.today
+    birthdate = Date.parse(applicant_birthdate)
+
+    errors.add(:base, 'Applicants must be at least 18 years old') if
+    birthdate > (current_date << (18 * 12))
+  end
+
   def initialize(data = {})
     @id = data[:id]
     @applicant_name = data[:applicant_name]

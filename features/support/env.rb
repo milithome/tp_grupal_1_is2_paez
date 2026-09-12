@@ -1,5 +1,7 @@
 require File.expand_path("#{File.dirname(__FILE__)}/../../config/boot")
 
+JobVacancy::App.set :protect_from_csrf, false
+
 require 'capybara/cucumber'
 require 'rspec/expectations'
 
