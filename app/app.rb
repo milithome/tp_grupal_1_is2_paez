@@ -1,3 +1,6 @@
+require_relative '../models/real_date_provider'
+require_relative '../models/fixed_date_provider'
+
 module JobVacancy
   class App < Padrino::Application
     register Padrino::Rendering
@@ -5,6 +8,8 @@ module JobVacancy
     register Padrino::Helpers
 
     enable :sessions
+
+    set :date_provider, RealDateProvider.new
 
     Padrino.configure :development, :test do
       set :delivery_method, file: {

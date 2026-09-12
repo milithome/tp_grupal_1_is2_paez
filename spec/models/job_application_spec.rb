@@ -50,6 +50,35 @@ describe JobApplication do
     end
   end
 
+  describe 'age validation' do
+    around(:each) do |example|
+      original_date_provider = JobVacancy::App.settings.date_provider
+      example.run
+    ensure
+      JobVacancy::App.set :date_provider, original_date_provider
+    end
+
+    def use_date(date)
+      JobVacancy::App.set(:date_provider, FixedDateProvider.new(date))
+    end
+
+    def create_application_with(birthdate)
+      described_class.create_for('John', 'Smith', birthdate, 'applicant@test.com', job_offer)
+    end
+
+    it 'should be invalid when applicant is under 18 years old' do
+      use_date(Date.new(2026, 8, 8))
+      check_validation(:base, 'Applicants must be at least 18 years old') do
+        create_application_with('2008-08-09')
+      end
+    end
+
+    it 'should be valid when applicant is exactly 18 years old' do
+      use_date(Date.new(2026, 8, 9))
+      expect(create_application_with('2008-08-09')).to be_a(described_class)
+    end
+  end
+
   describe 'create_for' do
     it 'should set name' do
       expect(job_application.applicant_name).to eq('John')
