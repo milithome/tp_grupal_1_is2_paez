@@ -1,5 +1,3 @@
-require 'date'
-
 Given(/^only a "(.*?)" offer exists in the offers list$/) do |job_title|
   JobOfferRepository.new.delete_all
   @job_offer = JobOffer.new(title: job_title, location: 'a nice job', description: 'a nice job')
@@ -11,6 +9,10 @@ end
 
 Given(/^I access the offers list page$/) do
   visit '/job_offers'
+end
+
+Given(/^today is "([^"]*)"$/) do |date|
+  page.driver.post('/date', date:)
 end
 
 When(/^I apply$/) do
@@ -40,20 +42,7 @@ When(/^I apply for the same job offer with email "(.*?)"$/) do |email|
   click_button('Apply')
 end
 
-When(/^I apply with a birthdate corresponding to 17 years old$/) do
-  birthdate = (Date.today << (17 * 12)).strftime('%Y-%m-%d')
-
-  click_link 'Apply'
-  fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
-  fill_in('job_application_form[applicant_name]', with: 'John')
-  fill_in('job_application_form[applicant_surname]', with: 'Smith')
-  fill_in('job_application_form[applicant_birthdate]', with: birthdate)
-  click_button('Apply')
-end
-
-When(/^I apply with a birthdate corresponding to 18 years old$/) do
-  birthdate = (Date.today << (18 * 12)).strftime('%Y-%m-%d')
-
+When(/^I apply with birthdate "([^"]*)"$/) do |birthdate|
   click_link 'Apply'
   fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
   fill_in('job_application_form[applicant_name]', with: 'John')
