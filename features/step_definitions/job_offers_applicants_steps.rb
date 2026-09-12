@@ -30,3 +30,7 @@ Then(/^I should see the applicant's details$/) do
   page.should have_content(@applicant.applicant_birthdate)
   page.should have_content(@applicant.applicant_email)
 end
+
+Then(/^I should be informed that there are no applicants$/) do
+  page.should have_content('There are no applicants for this offer.')
+end
