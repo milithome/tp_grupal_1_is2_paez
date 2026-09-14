@@ -45,7 +45,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    system = System.new(JobOfferRepository.new, JobApplicationRepository.new)
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new)
 
     result = system.apply_to_offer(params[:offer_id], job_application_params)
 
@@ -62,10 +62,14 @@ JobVacancy::App.controllers :job_offers do
     when :empty_fields
       @job_offer = result[:job_offer]
       render_job_application_error('Empty fields are not allowed.')
+    when :invalid_application
+      @job_offer = result[:job_offer]
+      if result[:errors][:applicant_email].include?('is invalid')
+        render_job_application_error('The email entered is invalid.')
+      else
+        render_job_application_error(result[:errors].full_messages.first)
+      end
     end
-  rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    render_validation_error(e)
   end
 
   post :create do

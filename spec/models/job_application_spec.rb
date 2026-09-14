@@ -100,12 +100,4 @@ describe JobApplication do
       expect(job_application.job_offer).to eq(job_offer)
     end
   end
-
-  describe 'process' do
-    it 'should deliver contact info notification' do
-      ja = described_class.create_for('John', 'Smith', '2005-08-09', 'applicant@test.com', job_offer)
-      expect(JobVacancy::App).to receive(:deliver).with(:notification, :contact_info_email, ja)
-      ja.process
-    end
-  end
 end

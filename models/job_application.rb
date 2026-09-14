@@ -50,8 +50,4 @@ class JobApplication
       job_offer: offer
     )
   end
-
-  def process
-    JobVacancy::App.deliver(:notification, :contact_info_email, self)
-  end
 end

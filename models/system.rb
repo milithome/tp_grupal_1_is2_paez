@@ -1,33 +1,23 @@
 class System
-  def initialize(job_offer_repository, job_application_repository)
+  def initialize(
+    job_offer_repository,
+    job_application_repository,
+    notification_sender
+  )
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
+    @notification_sender = notification_sender
   end
 
   def apply_to_offer(offer_id, application_params)
     job_offer = @job_offer_repository.find(offer_id)
 
-    return { status: :empty_fields, job_offer: } if application_params.values.any? { |value| value.to_s.strip.empty? }
+    return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
+    return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
 
-    if @job_application_repository.already_applied?(
-      application_params[:applicant_email],
-      job_offer
-    )
-      return { status: :already_applied, job_offer: }
-    end
-
-    application = JobApplication.create_for(
-      application_params[:applicant_name],
-      application_params[:applicant_surname],
-      application_params[:applicant_birthdate],
-      application_params[:applicant_email],
-      job_offer
-    )
-
-    return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
-
-    application.process
-    { status: :success, application: }
+    save_and_notify(job_offer, application_params)
+  rescue ActiveModel::ValidationError => e
+    { status: :invalid_application, job_offer:, errors: e.model.errors }
   end
 
   def applicants_for(offer_id, requester)
@@ -35,6 +25,43 @@ class System
 
     return { status: :not_owner } unless requester && job_offer.owner.id == requester.id
 
-    { status: :sucess, job_offer:, applicants: @job_application_repository.find_by_job_offer(job_offer) }
+    {
+      status: :success,
+      job_offer:,
+      applicants: @job_application_repository.find_by_job_offer(job_offer)
+    }
+  end
+
+  private
+
+  def empty_fields?(application_params)
+    application_params.values.any? { |value| value.to_s.strip.empty? }
+  end
+
+  def already_applied?(application_params, job_offer)
+    @job_application_repository.already_applied?(
+      application_params[:applicant_email],
+      job_offer
+    )
+  end
+
+  def save_and_notify(job_offer, application_params)
+    application = build_application(job_offer, application_params)
+
+    return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
+
+    @notification_sender.call(application)
+
+    { status: :success, application: }
+  end
+
+  def build_application(job_offer, application_params)
+    JobApplication.create_for(
+      application_params[:applicant_name],
+      application_params[:applicant_surname],
+      application_params[:applicant_birthdate],
+      application_params[:applicant_email],
+      job_offer
+    )
   end
 end
