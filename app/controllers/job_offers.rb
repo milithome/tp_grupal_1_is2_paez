@@ -45,19 +45,26 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new)
 
-    application_params = job_application_params
-    repository = JobApplicationRepository.new
+    result = system.apply_to_offer(params[:offer_id], job_application_params)
 
-    if empty_application_fields?(application_params)
-      render_job_application_error('Empty fields are not allowed.')
-    elsif repository.already_applied?(application_params[:applicant_email], @job_offer)
+    case result[:status]
+    when :success
+      flash[:success] = 'Contact information sent.'
+      redirect '/job_offers'
+    when :already_applied
+      @job_offer = result[:job_offer]
       render_job_application_error('You have already applied for this offer.')
-    else
-      save_job_application(application_params, repository)
+    when :save_failed
+      @job_offer = result[:job_offer]
+      render_job_application_error('Could not save the application.')
+    when :empty_fields
+      @job_offer = result[:job_offer]
+      render_job_application_error('Empty fields are not allowed.')
     end
   rescue ActiveModel::ValidationError => e
+    @job_offer = JobOfferRepository.new.find(params[:offer_id])
     render_validation_error(e)
   end
 
