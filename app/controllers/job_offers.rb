@@ -25,6 +25,13 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
+  get :applicants, with: :offer_id do
+    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    @applicants = JobApplicationRepository.new.find_by_job_offer(@job_offer)
+
+    render 'job_offers/applicants'
+  end
+
   get :apply, with: :offer_id do
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
     @job_application = JobApplicationForm.new
