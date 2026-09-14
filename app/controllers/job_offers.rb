@@ -26,10 +26,20 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :applicants, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    @applicants = JobApplicationRepository.new.find_by_job_offer(@job_offer)
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
 
-    render 'job_offers/applicants'
+    requester = signed_in? ? current_user : nil
+    result = system.applicants_for(params[:offer_id], requester)
+
+    if result[:status] == :not_owner
+      flash[:error] = 'You are not allowed to view these applicants'
+      redirect 'job_offers/my'
+    else
+      @job_offer = result[:job_offer]
+      @applicants = result[:applicants]
+      render 'job_offers/applicants'
+    end
   end
 
   get :apply, with: :offer_id do

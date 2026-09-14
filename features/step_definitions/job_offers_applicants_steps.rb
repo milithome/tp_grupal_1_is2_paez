@@ -25,7 +25,7 @@ Given(/^a "(.*?)" offer from another user exists in the offers list$/) do |title
   UserRepository.new.save(other_user)
 
   @other_offer = JobOffer.new(
-    title: title,
+    title:,
     is_active: true
   )
   @other_offer.owner = other_user
