@@ -22,11 +22,13 @@ describe JobApplicationRepository do
 
   let(:application) do
     JobApplication.create_for(
-      'Juan',
-      'Perez',
-      '1990-01-15',
-      'juan@example.com',
-      job_offer
+      {
+        applicant_name: 'Juan',
+        applicant_surname: 'Perez',
+        applicant_birthdate: '1990-01-15',
+        applicant_email: 'juan@example.com',
+        job_offer:
+      }
     )
   end
 
@@ -77,11 +79,13 @@ describe JobApplicationRepository do
     context 'when an applicant email is stored in uppercase' do
       before(:each) do
         uppercase_email_application = JobApplication.create_for(
-          'Jose',
-          'Smith',
-          '1990-01-15',
-          'JOSE@EXAMPLE.COM',
-          job_offer
+          {
+            applicant_name: 'Jose',
+            applicant_surname: 'Smith',
+            applicant_birthdate: '1990-01-15',
+            applicant_email: 'JOSE@EXAMPLE.COM',
+            job_offer:
+          }
         )
         repository.save(uppercase_email_application)
       end

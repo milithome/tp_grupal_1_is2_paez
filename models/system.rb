@@ -2,17 +2,20 @@ class System
   def initialize(
     job_offer_repository,
     job_application_repository,
-    notification_sender
+    notification_sender,
+    date_provider
   )
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
     @notification_sender = notification_sender
+    @date_provider = date_provider
   end
 
   def apply_to_offer(offer_id, application_params)
     job_offer = @job_offer_repository.find(offer_id)
 
     return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
+
     return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
 
     save_and_notify(job_offer, application_params)
@@ -57,11 +60,14 @@ class System
 
   def build_application(job_offer, application_params)
     JobApplication.create_for(
-      application_params[:applicant_name],
-      application_params[:applicant_surname],
-      application_params[:applicant_birthdate],
-      application_params[:applicant_email],
-      job_offer
+      {
+        applicant_name: application_params[:applicant_name],
+        applicant_surname: application_params[:applicant_surname],
+        applicant_birthdate: application_params[:applicant_birthdate],
+        applicant_email: application_params[:applicant_email],
+        job_offer:
+      },
+      current_date: @date_provider.today
     )
   end
 end

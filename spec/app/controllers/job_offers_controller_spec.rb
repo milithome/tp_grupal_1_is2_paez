@@ -107,7 +107,16 @@ describe 'JobOffersController' do
       job_application = instance_double(JobApplication)
 
       allow(JobApplication).to receive(:create_for)
-        .with('John', 'Smith', '2005-08-09', 'applicant@test.com', job_offer)
+        .with(
+          {
+            applicant_name: 'John',
+            applicant_surname: 'Smith',
+            applicant_birthdate: '2005-08-09',
+            applicant_email: 'applicant@test.com',
+            job_offer:
+          },
+          current_date: JobVacancy::App.settings.date_provider.today
+        )
         .and_return(job_application)
 
       job_application

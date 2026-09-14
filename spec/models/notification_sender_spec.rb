@@ -5,11 +5,13 @@ describe NotificationSender do
 
   let(:job_application) do
     JobApplication.create_for(
-      'John',
-      'Smith',
-      '2005-08-09',
-      'applicant@test.com',
-      job_offer
+      {
+        applicant_name: 'John',
+        applicant_surname: 'Smith',
+        applicant_birthdate: '2005-08-09',
+        applicant_email: 'applicant@test.com',
+        job_offer:
+      }
     )
   end
 

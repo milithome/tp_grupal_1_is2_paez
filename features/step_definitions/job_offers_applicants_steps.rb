@@ -4,11 +4,13 @@ Given(/^an applicant has applied to the "(.*?)" offer$/) do |offer_title|
   end
 
   @applicant = JobApplication.create_for(
-    'John',
-    'Smith',
-    '2005-08-09',
-    'applicant@test.com',
-    offer
+    {
+      applicant_name: 'John',
+      applicant_surname: 'Smith',
+      applicant_birthdate: '2005-08-09',
+      applicant_email: 'applicant@test.com',
+      job_offer: offer
+    }
   )
 
   JobApplicationRepository.new.save(@applicant)

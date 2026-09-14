@@ -45,7 +45,8 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new)
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
 
     result = system.apply_to_offer(params[:offer_id], job_application_params)
 
