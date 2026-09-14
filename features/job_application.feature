@@ -40,3 +40,8 @@ Feature: Job Application
     When I apply with birthdate "2008-08-09"
     Then I should receive a mail with offerer info
 
+  Scenario: A candidate cannot apply with a different invalid email format
+    Given I access the offers list page
+    When I apply with email "applicant@123"
+    Then I should be informed email is not valid
+

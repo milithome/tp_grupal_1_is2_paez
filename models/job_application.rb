@@ -1,6 +1,8 @@
 class JobApplication
   include ActiveModel::Validations
 
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
+
   attr_accessor :id, :applicant_name, :applicant_surname,
                 :applicant_birthdate, :applicant_email, :job_offer,
                 :created_on, :updated_on
@@ -10,7 +12,7 @@ class JobApplication
             :job_offer, presence: true
 
   validates :applicant_email,
-            format: { with: URI::MailTo::EMAIL_REGEXP },
+            format: { with: VALID_EMAIL_REGEX },
             allow_blank: true
 
   validate :adult?
