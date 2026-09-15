@@ -36,7 +36,7 @@ class JobApplication
     return unless birthdate
 
     if birthdate > (current_date << (LEGAL_AGE * MONTHS))
-      errors.add(:base, "Applicants must be at least #{LEGAL_AGE} years old")
+      errors.add(:base, :underage, message: "Applicants must be at least #{LEGAL_AGE} years old")
     end
   end
 

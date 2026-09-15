@@ -1,3 +1,13 @@
+APPLICATION_ERROR_MESSAGES = {
+  already_applied: 'You have already applied for this offer.',
+  save_failed: 'Could not save the application.',
+  empty_fields: 'Empty fields are not allowed.',
+  invalid_email: 'The email entered is invalid.',
+  invalid_birthdate: 'Date of birth must use YYYY-MM-DD format.',
+  underage: 'Applicants must be at least 18 years old.',
+  invalid_application: 'Could not process the application.'
+}.freeze
+
 JobVacancy::App.controllers :job_offers do
   get :my do
     @offers = JobOfferRepository.new.find_by_owner(current_user)
@@ -60,26 +70,13 @@ JobVacancy::App.controllers :job_offers do
 
     result = system.apply_to_offer(params[:offer_id], job_application_params)
 
-    case result[:status]
-    when :success
-      flash[:success] = 'Contact information sent.'
+    if result[:status] == :success
+      flash[:success] = 'Contact information sent'
       redirect '/job_offers'
-    when :already_applied
+    else
       @job_offer = result[:job_offer]
-      render_job_application_error('You have already applied for this offer.')
-    when :save_failed
-      @job_offer = result[:job_offer]
-      render_job_application_error('Could not save the application.')
-    when :empty_fields
-      @job_offer = result[:job_offer]
-      render_job_application_error('Empty fields are not allowed.')
-    when :invalid_application
-      @job_offer = result[:job_offer]
-      if result[:errors][:applicant_email].include?('is invalid')
-        render_job_application_error('The email entered is invalid.')
-      else
-        render_job_application_error(result[:errors].full_messages.first)
-      end
+      error_code = result[:error] || result[:status]
+      render_job_application_error(APPLICATION_ERROR_MESSAGES.fetch(error_code))
     end
   end
 

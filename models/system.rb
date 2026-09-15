@@ -15,12 +15,15 @@ class System
     job_offer = @job_offer_repository.find(offer_id)
 
     return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
-
     return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
 
     save_and_notify(job_offer, application_params)
   rescue ActiveModel::ValidationError => e
-    { status: :invalid_application, job_offer:, errors: e.model.errors }
+    {
+      status: :invalid_application,
+      error: validation_error_code(e.model.errors),
+      job_offer:
+    }
   end
 
   def applicants_for(offer_id, requester)
@@ -69,5 +72,17 @@ class System
       },
       current_date: @date_provider.today
     )
+  end
+
+  def validation_error_code(errors)
+    email_errors = errors.details[:applicant_email]
+
+    return :invalid_email if email_errors.any? { |error| error[:error] == :invalid }
+    return :invalid_birthdate if errors[:applicant_birthdate].any?
+    return :underage if errors.details[:base].any? do |error|
+      error[:error] == :underage
+    end
+
+    :invalid_application
   end
 end
