@@ -14,7 +14,7 @@
  	<%= f.text_field :applicant_surname %>
 
   <%= f.label :Date_of_birth %>
- 	<%= f.text_field :applicant_birthdate %>
+ 	<%= f.text_field :applicant_birthdate, type: 'date' %>
 
 	<hr/>
   <%= f.submit "Apply", :class => "btn btn-primary" %>

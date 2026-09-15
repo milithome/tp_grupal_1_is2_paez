@@ -1,3 +1,13 @@
+APPLICATION_ERROR_MESSAGES = {
+  already_applied: 'You have already applied for this offer.',
+  save_failed: 'Could not save the application.',
+  empty_fields: 'Empty fields are not allowed.',
+  invalid_email: 'The email entered is invalid.',
+  invalid_birthdate: 'Date of birth must use YYYY-MM-DD format.',
+  underage: 'Applicants must be at least 18 years old.',
+  invalid_application: 'Could not process the application.'
+}.freeze
+
 JobVacancy::App.controllers :job_offers do
   get :my do
     @offers = JobOfferRepository.new.find_by_owner(current_user)
@@ -26,10 +36,20 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :applicants, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    @applicants = JobApplicationRepository.new.find_by_job_offer(@job_offer)
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
 
-    render 'job_offers/applicants'
+    requester = signed_in? ? current_user : nil
+    result = system.applicants_for(params[:offer_id], requester)
+
+    if result[:status] == :not_owner
+      flash[:error] = 'You are not allowed to view these applicants'
+      redirect 'job_offers/my'
+    else
+      @job_offer = result[:job_offer]
+      @applicants = result[:applicants]
+      render 'job_offers/applicants'
+    end
   end
 
   get :apply, with: :offer_id do
@@ -45,20 +65,19 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
 
-    application_params = job_application_params
-    repository = JobApplicationRepository.new
+    result = system.apply_to_offer(params[:offer_id], job_application_params)
 
-    if empty_application_fields?(application_params)
-      render_job_application_error('Empty fields are not allowed.')
-    elsif repository.already_applied?(application_params[:applicant_email], @job_offer)
-      render_job_application_error('You have already applied for this offer.')
+    if result[:status] == :success
+      flash[:success] = 'Contact information sent'
+      redirect '/job_offers'
     else
-      save_job_application(application_params, repository)
+      @job_offer = result[:job_offer]
+      error_code = result[:error] || result[:status]
+      render_job_application_error(APPLICATION_ERROR_MESSAGES.fetch(error_code))
     end
-  rescue ActiveModel::ValidationError => e
-    render_validation_error(e)
   end
 
   post :create do
