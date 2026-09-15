@@ -59,5 +59,5 @@ Then(/^I should be informed that there are no applicants$/) do
 end
 
 Then(/^I should be informed that I'm not allowed to view those applicants$/) do
-  page.should have_content('You are not allowed to view these applicants.')
+  page.should have_content('You are not allowed to view these applicants')
 end

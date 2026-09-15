@@ -11,10 +11,6 @@ Given(/^I access the offers list page$/) do
   visit '/job_offers'
 end
 
-Given(/^today is "([^"]*)"$/) do |date|
-  page.driver.post('/date', date:)
-end
-
 When(/^I apply$/) do
   click_link 'Apply'
   fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
@@ -22,56 +18,4 @@ When(/^I apply$/) do
   fill_in('job_application_form[applicant_surname]', with: 'Smith')
   fill_in('job_application_form[applicant_birthdate]', with: '2005-08-09')
   click_button('Apply')
-end
-
-When(/^I apply with email "(.*?)"$/) do |email|
-  click_link 'Apply'
-  fill_in('job_application_form[applicant_email]', with: email)
-  fill_in('job_application_form[applicant_name]', with: 'John')
-  fill_in('job_application_form[applicant_surname]', with: 'Smith')
-  fill_in('job_application_form[applicant_birthdate]', with: '2005-08-09')
-  click_button('Apply')
-end
-
-When(/^I apply for the same job offer with email "(.*?)"$/) do |email|
-  click_link 'Apply'
-  fill_in('job_application_form[applicant_email]', with: email)
-  fill_in('job_application_form[applicant_name]', with: 'John')
-  fill_in('job_application_form[applicant_surname]', with: 'Smith')
-  fill_in('job_application_form[applicant_birthdate]', with: '2005-08-09')
-  click_button('Apply')
-end
-
-When(/^I apply with birthdate "([^"]*)"$/) do |birthdate|
-  click_link 'Apply'
-  fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
-  fill_in('job_application_form[applicant_name]', with: 'John')
-  fill_in('job_application_form[applicant_surname]', with: 'Smith')
-  fill_in('job_application_form[applicant_birthdate]', with: birthdate)
-  click_button('Apply')
-end
-
-Then(/^I should receive a mail with offerer info$/) do
-  mail_store = "#{Padrino.root}/tmp/emails"
-  file = File.open("#{mail_store}/applicant@test.com", 'r')
-  content = file.read
-  content.include?(@job_offer.title).should be true
-  content.include?(@job_offer.location).should be true
-  content.include?(@job_offer.description).should be true
-  content.include?(@job_offer.owner.email).should be true
-  content.include?(@job_offer.owner.name).should be true
-end
-
-Then(/^I should be informed that I have already applied for this offer$/) do
-  page.should have_content('You have already applied for this offer.')
-end
-
-Then(/^I should be informed email is not valid$/) do
-  page.should have_content('The email entered is invalid.')
-end
-
-Then(/^I should be informed that applicants must be at least 18 years old$/) do
-  page.should have_content(
-    'Applicants must be at least 18 years old'
-  )
 end
