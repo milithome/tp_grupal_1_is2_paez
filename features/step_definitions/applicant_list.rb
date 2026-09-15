@@ -16,6 +16,26 @@ Given(/^an applicant has applied to the "(.*?)" offer$/) do |offer_title|
   JobApplicationRepository.new.save(@applicant)
 end
 
+Given(/^someone applied with the email "([^"]*)"$/) do |email|
+  offer = JobOfferRepository.new.all.find do |job_offer|
+    job_offer.title == 'Web Programmer'
+  end
+
+  applicant = JobApplication.create_for(
+    {
+      applicant_name: 'John',
+      applicant_surname: 'Smith',
+      applicant_birthdate: '2000-01-01',
+      applicant_email: email,
+      job_offer: offer
+    }
+  )
+
+  JobApplicationRepository.new.save(applicant)
+  @applicants ||= []
+  @applicants << applicant
+end
+
 Given(/^a "(.*?)" offer from another user exists in the offers list$/) do |title|
   other_user = User.new(
     name: 'Other offerer',
@@ -60,4 +80,8 @@ end
 
 Then(/^I should be informed that I'm not allowed to view those applicants$/) do
   page.should have_content('You are not allowed to view these applicants')
+end
+
+Then(/^I see the applicant with email "([^"]*)" listed$/) do |email|
+  page.should have_content(email)
 end

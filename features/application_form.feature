@@ -1,7 +1,7 @@
 Feature: Application Form
-  In order to contact the applicants
-  As a job offerer
-  I want the applicants to leave their contact info
+  In order to get a job
+  As a candidate
+  I want to apply to an offer
 
   Background:
     Given only a "Web Programmer" offer exists in the offers list
