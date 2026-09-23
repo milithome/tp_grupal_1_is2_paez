@@ -1,3 +1,13 @@
+APPLICATION_ERROR_MESSAGES = {
+  already_applied: 'You have already applied for this offer.',
+  save_failed: 'Could not save the application.',
+  empty_fields: 'Empty fields are not allowed.',
+  invalid_email: 'The email entered is invalid.',
+  invalid_birthdate: 'Date of birth must use YYYY-MM-DD format.',
+  underage: 'Applicants must be at least 18 years old.',
+  invalid_application: 'Could not process the application.'
+}.freeze
+
 JobVacancy::App.controllers :job_offers do
   get :my do
     @offers = JobOfferRepository.new.find_by_owner(current_user)
@@ -25,6 +35,23 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
+  get :applicants, with: :offer_id do
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
+
+    requester = signed_in? ? current_user : nil
+    result = system.applicants_for(params[:offer_id], requester)
+
+    if result[:status] == :not_owner
+      flash[:error] = 'You are not allowed to view these applicants'
+      redirect 'job_offers/my'
+    else
+      @job_offer = result[:job_offer]
+      @applicants = result[:applicants]
+      render 'job_offers/applicants'
+    end
+  end
+
   get :apply, with: :offer_id do
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
     @job_application = JobApplicationForm.new
@@ -38,12 +65,19 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    applicant_email = params[:job_application_form][:applicant_email]
-    @job_application = JobApplication.create_for(applicant_email, @job_offer)
-    @job_application.process
-    flash[:success] = 'Contact information sent.'
-    redirect '/job_offers'
+    system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
+                        JobVacancy::App.settings.date_provider)
+
+    result = system.apply_to_offer(params[:offer_id], job_application_params)
+
+    if result[:status] == :success
+      flash[:success] = 'Contact information sent'
+      redirect '/job_offers'
+    else
+      @job_offer = result[:job_offer]
+      error_code = result[:error] || result[:status]
+      render_job_application_error(APPLICATION_ERROR_MESSAGES.fetch(error_code))
+    end
   end
 
   post :create do

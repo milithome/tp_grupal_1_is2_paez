@@ -1,0 +1,88 @@
+class System
+  def initialize(
+    job_offer_repository,
+    job_application_repository,
+    notification_sender,
+    date_provider
+  )
+    @job_offer_repository = job_offer_repository
+    @job_application_repository = job_application_repository
+    @notification_sender = notification_sender
+    @date_provider = date_provider
+  end
+
+  def apply_to_offer(offer_id, application_params)
+    job_offer = @job_offer_repository.find(offer_id)
+
+    return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
+    return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
+
+    save_and_notify(job_offer, application_params)
+  rescue ActiveModel::ValidationError => e
+    {
+      status: :invalid_application,
+      error: validation_error_code(e.model.errors),
+      job_offer:
+    }
+  end
+
+  def applicants_for(offer_id, requester)
+    job_offer = @job_offer_repository.find(offer_id)
+
+    return { status: :not_owner } unless requester && job_offer.owner.id == requester.id
+
+    {
+      status: :success,
+      job_offer:,
+      applicants: @job_application_repository.find_by_job_offer(job_offer)
+    }
+  end
+
+  private
+
+  def empty_fields?(application_params)
+    application_params.values.any? { |value| value.to_s.strip.empty? }
+  end
+
+  def already_applied?(application_params, job_offer)
+    @job_application_repository.already_applied?(
+      application_params[:applicant_email],
+      job_offer
+    )
+  end
+
+  def save_and_notify(job_offer, application_params)
+    application = build_application(job_offer, application_params)
+
+    return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
+
+    @notification_sender.call(application)
+
+    { status: :success, application: }
+  end
+
+  def build_application(job_offer, application_params)
+    JobApplication.create_for(
+      {
+        applicant_name: application_params[:applicant_name],
+        applicant_surname: application_params[:applicant_surname],
+        applicant_birthdate: application_params[:applicant_birthdate],
+        applicant_email: application_params[:applicant_email],
+        job_offer:
+      },
+      current_date: @date_provider.today
+    )
+  end
+
+  def validation_error_code(errors)
+    email_errors = errors.details[:applicant_email]
+
+    return :invalid_email if email_errors.any? { |error| error[:error] == :invalid }
+    return :invalid_birthdate if errors[:applicant_birthdate].any?
+    return :underage if errors.details[:base].any? do |error|
+      error[:error] == :underage
+    end
+
+    :invalid_application
+  end
+end

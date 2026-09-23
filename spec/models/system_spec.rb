@@ -1,0 +1,124 @@
+require 'integration_spec_helper'
+
+describe System do
+  let(:job_offer_repository) { instance_double(JobOfferRepository) }
+  let(:job_application_repository) { instance_double(JobApplicationRepository) }
+  let(:notification_sender) { instance_double(NotificationSender) }
+  let(:date_provider) { instance_double(FixedDateProvider, today: Date.new(2026, 9, 15)) }
+
+  let(:job_offer) do
+    JobOffer.new(title: 'Web Programmer').tap do |offer|
+      offer.owner = owner
+    end
+  end
+
+  describe '#apply_to_offer' do
+    before(:each) do
+      allow(job_offer_repository).to receive(:find).with(10).and_return(job_offer)
+      allow(job_application_repository).to receive(:already_applied?).and_return(false)
+    end
+
+    it 'saves the application and sends a notification' do
+      allow(job_application_repository).to receive(:save).and_return(true)
+
+      expect(notification_sender).to receive(:call)
+
+      expect(apply_to_offer).to include(status: :success)
+    end
+
+    it 'returns empty_fields when fields are blank' do
+      expect(job_application_repository).not_to receive(:already_applied?)
+
+      expect(apply_to_offer(valid_params.merge(applicant_name: ' ')))
+        .to include(status: :empty_fields)
+    end
+
+    it 'does not save an application that already exists' do
+      allow(job_application_repository).to receive(:already_applied?).and_return(true)
+      expect(job_application_repository).not_to receive(:save)
+
+      expect(apply_to_offer).to include(status: :already_applied)
+    end
+
+    it 'returns invalid_email for an invalid email' do
+      params = valid_params.merge(applicant_email: 'invalid-email')
+
+      expect(apply_to_offer(params))
+        .to include(status: :invalid_application, error: :invalid_email)
+    end
+
+    it 'returns underage for an underage applicant' do
+      params = valid_params.merge(applicant_birthdate: '2010-01-01')
+
+      expect(apply_to_offer(params))
+        .to include(status: :invalid_application, error: :underage)
+    end
+
+    it 'does not notify when saving fails' do
+      allow(job_application_repository).to receive(:save).and_return(false)
+      expect(notification_sender).not_to receive(:call)
+
+      expect(apply_to_offer).to include(status: :save_failed)
+    end
+  end
+
+  describe '#applicants_for' do
+    before(:each) do
+      allow(job_offer_repository).to receive(:find).with(10).and_return(job_offer)
+    end
+
+    it 'returns the applicants when the requester owns the offer' do
+      expect(applicants_for_owner).to include(status: :success, job_offer:, applicants:)
+    end
+
+    it 'returns not_owner when the requester does not own the offer' do
+      requester = instance_double(User, id: 2)
+
+      expect(job_application_repository).not_to receive(:find_by_job_offer)
+
+      expect(system.applicants_for(10, requester)).to include(status: :not_owner)
+    end
+
+    it 'returns not owner when the requester is nil' do
+      expect(system.applicants_for(10, nil)).to include(status: :not_owner)
+    end
+  end
+
+  def owner
+    instance_double(User, id: 1)
+  end
+
+  def valid_params
+    {
+      applicant_name: 'John',
+      applicant_surname: 'Smith',
+      applicant_birthdate: '2005-08-09',
+      applicant_email: 'applicant@test.com'
+    }
+  end
+
+  def system
+    described_class.new(
+      job_offer_repository,
+      job_application_repository,
+      notification_sender,
+      date_provider
+    )
+  end
+
+  def apply_to_offer(params = valid_params)
+    system.apply_to_offer(10, params)
+  end
+
+  def applicants
+    ['first applicant']
+  end
+
+  def applicants_for_owner
+    allow(job_application_repository)
+      .to receive(:find_by_job_offer)
+      .with(job_offer)
+      .and_return(applicants)
+    system.applicants_for(10, owner)
+  end
+end

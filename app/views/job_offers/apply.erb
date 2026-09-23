@@ -1,11 +1,20 @@
 <h1>Job Application</h1>
 
 	
-<p>Please enter your email address to receive the contanct information for this offer.</p>
+<p>Please enter your contact information to receive the details of the owner this offer.</p>
 <% form_for(@job_application, "/job_offers/apply/#{@job_offer.id}") do |f| %>
 
-  <%= f.label :applicant_email %>
+  <%= f.label :Email %>
  	<%= f.text_field :applicant_email %>
+
+  <%= f.label :First_name %>
+ 	<%= f.text_field :applicant_name %>
+
+  <%= f.label :Last_name %>
+ 	<%= f.text_field :applicant_surname %>
+
+  <%= f.label :Date_of_birth %>
+ 	<%= f.text_field :applicant_birthdate, type: 'date' %>
 
 	<hr/>
   <%= f.submit "Apply", :class => "btn btn-primary" %>
