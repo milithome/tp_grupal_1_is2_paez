@@ -84,8 +84,30 @@ describe System do
     end
   end
 
+  describe '#cv_link' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    before(:each) do
+      valid_application
+    end
+
+    let(:mail_path) { "#{Padrino.root}/tmp/#{owner.email}" }
+
+    it 'Sends email to the offerer without cv link when no cv is attached' do
+      skip 'Pending'
+      expect(apply_to_offer).to include(status: :success)
+      File.exist?(mail_path).should be true
+      content = File.read(mail_path)
+      expect(content.includes?('cv_link.pdf')).should be false
+    end
+  end
+
+  def valid_application
+    allow(job_offer_repository).to receive(:find).with(10).and_return(job_offer)
+    allow(job_application_repository).to receive(:already_applied?).and_return(false)
+    allow(job_application_repository).to receive(:save).and_return(true)
+  end
+
   def owner
-    instance_double(User, id: 1)
+    instance_double(User, id: 1, email: 'Offerer@test.com')
   end
 
   def valid_params
