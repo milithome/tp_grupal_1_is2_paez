@@ -6,4 +6,13 @@ class NotificationSender
       job_application
     )
   end
+
+  def send_cv(cv_link, offerer_email)
+    JobVacancy::App.deliver(
+      :notification,
+      :cv_link_email,
+      cv_link,
+      offerer_email
+    )
+  end
 end

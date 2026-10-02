@@ -49,4 +49,13 @@ JobVacancy::App.mailer :notification do
     content_type :plain
     render 'notification/contant_info_email'
   end
+
+  email :cv_link_email do |cv_link, offerer_email|
+    from 'Job Vacancy <no_reply@jobvacancy.com.ar>'
+    to offerer_email
+    subject 'Job Application: Contact information'
+    locals(cv_link:)
+    content_type :plain
+    render 'notification/cv_link_email'
+  end
 end

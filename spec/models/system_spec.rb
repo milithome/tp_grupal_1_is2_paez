@@ -23,6 +23,8 @@ describe System do
 
       expect(notification_sender).to receive(:call)
 
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+
       expect(apply_to_offer).to include(status: :success)
     end
 
@@ -92,11 +94,10 @@ describe System do
     let(:mail_path) { "#{Padrino.root}/tmp/#{owner.email}" }
 
     it 'Sends email to the offerer without cv link when no cv is attached' do
-      skip 'Pending'
+      expect(notification_sender).to receive(:call)
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+
       expect(apply_to_offer).to include(status: :success)
-      File.exist?(mail_path).should be true
-      content = File.read(mail_path)
-      expect(content.includes?('cv_link.pdf')).should be false
     end
   end
 

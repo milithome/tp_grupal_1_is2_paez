@@ -57,6 +57,7 @@ class System
     return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
 
     @notification_sender.call(application)
+    @notification_sender.send_cv(application_params[:cv_link], job_offer.owner.email)
 
     { status: :success, application: }
   end

@@ -31,8 +31,11 @@ describe 'JobOffersController' do
     end
   end
 
-  describe 'post :apply' do
-    let(:job_offer) { instance_double(JobOffer, id: 1) }
+  describe 'post :apply' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    let(:offerer_owner) { instance_double(User, email: 'Offerer@test.com') }
+    let(:job_offer) do
+      instance_double(JobOffer, id: 1, owner: offerer_owner)
+    end
 
     let(:job_application_repository) do
       instance_double(JobApplicationRepository)
@@ -67,10 +70,12 @@ describe 'JobOffersController' do
 
       expect(notification_sender).to receive(:call).with(job_application)
 
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+
       submit_application
     end
 
-    context 'when the candidate already applied to the job offer' do
+    context 'when the candidate already applied to the job offer' do # rubocop:disable RSpec/MultipleMemoizedHelpers
       before(:each) do
         allow(job_application_repository).to receive(:already_applied?)
           .with('applicant@test.com', job_offer)
