@@ -41,9 +41,9 @@ class System
   private
 
   def empty_fields?(application_params)
-    required_fields = [:applicant_email, :applicant_birthdate, :applicant_name, :applicant_surname]
-    required_fields.each do |field|
-      return true if application_params.has_value?(field)
+    required_fields = %i[applicant_email applicant_birthdate applicant_name applicant_surname]
+    required_fields.each do |i|
+      return true if application_params.value?(i) || application_params[i].to_s.strip.empty?
     end
     false
   end
