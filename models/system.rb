@@ -41,7 +41,11 @@ class System
   private
 
   def empty_fields?(application_params)
-    application_params.values.any? { |value| value.to_s.strip.empty? }
+    required_fields = [:applicant_email, :applicant_birthdate, :applicant_name, :applicant_surname]
+    required_fields.each do |field|
+      return true if application_params.has_value?(field)
+    end
+    false
   end
 
   def already_applied?(application_params, job_offer)
