@@ -1,4 +1,4 @@
-OFFERER_EMAIL = 'Offerer@test.com'.freeze
+OFFERER_EMAIL = 'offerer@test.com'.freeze
 
 def fill_data(email)
   fill_in('job_application_form[applicant_email]', with: email)

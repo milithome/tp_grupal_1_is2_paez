@@ -1,4 +1,3 @@
-@wip
 Feature: CV Link
   In order to see if an applicant is qualified
   As a job offerer
