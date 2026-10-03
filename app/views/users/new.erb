@@ -4,6 +4,12 @@
 	<%= f.label :email %>
  	<%= f.text_field :email %>
   <%= f.label :password %>
+  <div style="font-size: 0.88em">
+    <ul>
+      <li>At least 8 characters</li>
+      <li>Include an uppercase letter, a lowercase letter, a number, and a special character: ! " # $ % & _ -</li>
+    </ul>
+  </div>
   <%= f.password_field :password %>
   <%= f.label :password_confirmation %>
   <%= f.password_field :password_confirmation %>
