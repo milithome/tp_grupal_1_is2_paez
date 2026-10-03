@@ -7,7 +7,7 @@ Feature: CV Link
   	Given I am logged in as job offerer
   	Given only a "Web Programmer" offer exists in the offers list
 
-  @wip
+
   Scenario: US3-01 The postulant's resume is linked on the email
     Given an applicant with email "dario_perez@gmail.com" has attached a resume link "my_cv.pdf"
     When the applicant applies to the "Web Programmer" offer

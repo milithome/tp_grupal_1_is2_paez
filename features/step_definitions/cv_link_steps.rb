@@ -26,7 +26,7 @@ Then('I get an email with a link to their resume') do
   content = File.read(offerer_mail_path)
   content.include?('my_cv.pdf').should be true
 
-  email = @last_email || DEFAULT_EMAIL
+  email = 'dario_perez@gmail.com'
   applicant_mail_path = "#{Padrino.root}/tmp/emails/#{email}"
   File.exist?(applicant_mail_path).should be true
 
