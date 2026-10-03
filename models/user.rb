@@ -6,7 +6,8 @@ class User
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
   MINIMUM_LEN = 8
-  VALID_PASSWORD_REGEX = /\A(?=.*[A-Z])(?=.*[a-z])/
+  VALID_PASSWORD_REGEX = /\A(?=.*[A-Z])(?=.*[a-z])(?=.*\d)/
+
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
                                               message: 'invalid' }

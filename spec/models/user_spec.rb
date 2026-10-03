@@ -64,6 +64,13 @@ describe User do
       expect(user.valid?).to eq false
       expect(user.errors).to have_key(:password)
     end
+
+    it 'should be false when password has no numbers' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'Abcdefgh')
+      expect(user.valid?).to eq false
+      expect(user.errors).to have_key(:password)
+    end
   end
 
   describe 'has password?' do
