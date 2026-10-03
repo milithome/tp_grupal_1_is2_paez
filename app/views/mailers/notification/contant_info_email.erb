@@ -6,6 +6,9 @@ You have applied to the following offer:
 * Title: <%= job_offer.title %>
 * Location: <%= job_offer.location %>
 * Description: <%= job_offer.description %>
-* CV: <%= cv_link %>
+
+<% unless cv_link.nil? || cv_link.to_s.strip.empty? %>
+  You can see the resume on: <%= cv_link %>
+<% end %>
 
 You can contact the publisher of this offer by writing <%= job_offer.owner.name %> to <%= job_offer.owner.email %>
