@@ -70,7 +70,7 @@ describe 'JobOffersController' do
 
       expect(notification_sender).to receive(:call).with(job_application, nil)
 
-      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application)
 
       submit_application
     end
