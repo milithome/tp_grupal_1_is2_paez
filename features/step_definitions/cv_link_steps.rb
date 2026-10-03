@@ -21,12 +21,16 @@ When('the applicant applies to the {string} offer') do |_|
 end
 
 Then('I get an email with a link to their resume') do
-  email = OFFERER_EMAIL
-  mail_path = "#{Padrino.root}/tmp/emails/#{email}"
+  offerer_mail_path = "#{Padrino.root}/tmp/emails/#{OFFERER_EMAIL}"
+  File.exist?(offerer_mail_path).should be true
+  content = File.read(offerer_mail_path)
+  content.include?('my_cv.pdf').should be true
 
-  File.exist?(mail_path).should be true
+  email = @last_email || DEFAULT_EMAIL
+  applicant_mail_path = "#{Padrino.root}/tmp/emails/#{email}"
+  File.exist?(applicant_mail_path).should be true
 
-  content = File.read(mail_path)
+  content = File.read(applicant_mail_path)
   content.include?('my_cv.pdf').should be true
 end
 
@@ -39,8 +43,10 @@ Given('an applicant with email {string} has not attached a resume link') do |str
 end
 
 Then('I get an email without a link to their resume') do
-  email = OFFERER_EMAIL
-  mail_path = "#{Padrino.root}/tmp/emails/#{email}"
+  offerer_mail_path = "#{Padrino.root}/tmp/emails/#{OFFERER_EMAIL}"
+  File.exist?(offerer_mail_path).should be true
 
-  File.exist?(mail_path).should be true
+  email = @last_email || DEFAULT_EMAIL
+  applicant_mail_path = "#{Padrino.root}/tmp/emails/#{email}"
+  File.exist?(applicant_mail_path).should be true
 end
