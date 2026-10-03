@@ -18,7 +18,6 @@ Feature: Secure Password
     When I signup with password "abcd123$"
     Then I should see an error message
 
-  @wip
   Scenario: US4-04 Password does not contain lowercase letters
     When I signup with password "ABCD123$"
     Then I should see an error message
