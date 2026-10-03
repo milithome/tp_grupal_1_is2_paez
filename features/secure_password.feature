@@ -26,7 +26,6 @@ Feature: Secure Password
     When I signup with password "Abcdefg$"
     Then I should see an error message
 
-  @wip
   Scenario: US4-06 Password does not contain special characters
     When I signup with password "Abcd1234"
     Then I should see an error message
