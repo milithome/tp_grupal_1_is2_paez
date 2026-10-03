@@ -38,15 +38,22 @@ describe User do
       expect(user.valid?).to eq true
     end
 
-    it 'should be true when password has at least 8 characters' do
+    it 'should be true when password meets requirements' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
-                                 password: 'abcd1238')
+                                 password: 'Abcd1238')
       expect(user.valid?).to eq true
     end
 
     it 'should be false when password has less than 8 characters' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
-                                 password: 'abcd123')
+                                 password: 'Abcd123')
+      expect(user.valid?).to eq false
+      expect(user.errors).to have_key(:password)
+    end
+
+    it 'should be false when password has no uppercase letters' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'abcd1238')
       expect(user.valid?).to eq false
       expect(user.errors).to have_key(:password)
     end

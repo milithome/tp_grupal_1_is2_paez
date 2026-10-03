@@ -6,11 +6,13 @@ class User
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
   MINIMUM_LEN = 8
+  VALID_PASSWORD_REGEX = /[A-Z]/
 
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
                                               message: 'invalid' }
   validates :password, length: { minimum: MINIMUM_LEN }, allow_nil: true
+  validates :password, format: { with: VALID_PASSWORD_REGEX, message: 'doesn\'t meet requirements' }, allow_nil: true
 
   def initialize(data = {})
     @id = data[:id]
