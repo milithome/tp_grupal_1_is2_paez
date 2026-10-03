@@ -1,1 +1,12 @@
-<%= cv_link %>
+Job Vacancy Board
+=================
+
+You have received an application for:
+
+* Title: <%= job_offer.title %>
+* Location: <%= job_offer.location %>
+* Description: <%= job_offer.description %>
+
+<% unless cv_link.nil? || cv_link.to_s.strip.empty? %>
+  You can see the postulant's resume on: <%= cv_link %>
+<% end %>

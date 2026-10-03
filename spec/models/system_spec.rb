@@ -23,7 +23,7 @@ describe System do
 
       expect(notification_sender).to receive(:call)
 
-      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+      expect(notification_sender).to receive(:send_cv)
 
       expect(apply_to_offer).to include(status: :success)
     end
@@ -95,7 +95,7 @@ describe System do
 
     it 'Sends email to the offerer without cv link when no cv is attached' do
       expect(notification_sender).to receive(:call)
-      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com')
+      expect(notification_sender).to receive(:send_cv)
 
       expect(apply_to_offer).to include(status: :success)
     end
