@@ -1,18 +1,22 @@
 class User
   include ActiveModel::Validations
 
-  attr_accessor :id, :name, :email, :crypted_password, :updated_on, :created_on
+  attr_accessor :id, :name, :email, :password, :crypted_password, :updated_on, :created_on
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
+
+  MINIMUM_LEN = 8
 
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
                                               message: 'invalid' }
+  validates :password, length: { minimum: MINIMUM_LEN }, allow_nil: true
 
   def initialize(data = {})
     @id = data[:id]
     @name = data[:name]
     @email = data[:email]
+    @password = data[:password]
     @crypted_password = if data[:password].nil?
                           data[:crypted_password]
                         else

@@ -6,12 +6,10 @@ Feature: Secure Password
   Background:
     Given I access the signup page
 
-  @wip
   Scenario: US4-01 Password meets all requirements
     When I signup with password "Abcd123$"
     Then I should see a confirmation message
 
-  @wip
   Scenario: US4-02 Password is less than 8 characters long
     When I signup with password "Abcd123"
     Then I should see an error message

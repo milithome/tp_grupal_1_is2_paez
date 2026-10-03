@@ -8,6 +8,7 @@ describe User do
     it { is_expected.to respond_to(:name) }
     it { is_expected.to respond_to(:crypted_password) }
     it { is_expected.to respond_to(:email) }
+    it { is_expected.to respond_to(:password) }
   end
 
   describe 'valid?' do
@@ -35,6 +36,19 @@ describe User do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
                                  crypted_password: 'a_secure_passWord!')
       expect(user.valid?).to eq true
+    end
+
+    it 'should be true when password has at least 8 characters' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'abcd1238')
+      expect(user.valid?).to eq true
+    end
+
+    it 'should be false when password has less than 8 characters' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'abcd123')
+      expect(user.valid?).to eq false
+      expect(user.errors).to have_key(:password)
     end
   end
 
