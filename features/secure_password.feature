@@ -30,12 +30,10 @@ Feature: Secure Password
     When I signup with password "Abcd1234"
     Then I should see an error message
 
-  @wip
   Scenario: US4-07 Password contains all valid special characters
     When I signup with password "Aa1!"#$%&_-"
     Then I should see a confirmation message
 
-  @wip
   Scenario: US4-08 Password meets requirements but contains an invalid character
     When I signup with password "Abcd123$?"
     Then I should see an error message

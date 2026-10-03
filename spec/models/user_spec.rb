@@ -78,6 +78,19 @@ describe User do
       expect(user.valid?).to eq false
       expect(user.errors).to have_key(:password)
     end
+
+    it 'should be true when password has valid symbols' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'Aa1!"#$%&_-')
+      expect(user.valid?).to eq true
+    end
+
+    it 'should be false when password has an invalid symbol' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'Abcd123$\\')
+      expect(user.valid?).to eq false
+      expect(user.errors).to have_key(:password)
+    end
   end
 
   describe 'has password?' do
