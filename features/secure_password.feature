@@ -22,7 +22,6 @@ Feature: Secure Password
     When I signup with password "ABCD123$"
     Then I should see an error message
 
-  @wip
   Scenario: US4-05 Password does not contain numbers
     When I signup with password "Abcdefg$"
     Then I should see an error message
