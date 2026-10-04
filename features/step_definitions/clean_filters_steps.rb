@@ -6,7 +6,7 @@ Given(/^that "(.*?)" and "(.*?)" offer exist in the offers list$/) do |job_title
 
   owner = UserRepository.new.first
 
-  [job_title1, job_title2].each do |title|
+  [job_title1, job_title2].each do |_title|
     offer = JobOffer.new(
       title:,
       location: 'a nice job',
@@ -21,7 +21,6 @@ Given(/^that "(.*?)" and "(.*?)" offer exist in the offers list$/) do |job_title
 end
 
 Given(/^that I have applied "(.*?)" as a filter$/) do |filter|
-  visit '/job_offers'
   fill_in('q', with: filter)
   click_button('search')
 end

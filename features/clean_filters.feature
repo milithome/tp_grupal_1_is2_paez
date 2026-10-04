@@ -5,6 +5,7 @@ I want to be able to clean the filters
 
     Background:
         Given that "Web Programmer" and "Web Developer" offer exist in the offers list
+        And I access the offers list page
 
         @wip
         Scenario: US2-01 Clean filters the offer list page
