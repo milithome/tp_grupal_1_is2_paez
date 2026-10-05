@@ -1,9 +1,10 @@
 <h1>Current Job Offers</h1>
 <div class="search-box">
-	<form method="POST" action="search" class="form-search">
-		 <%= csrf_token_field %>
+	<form method="POST" action="<%= url_for(:job_offers, :search) %>" class="form-search">
+		<%= csrf_token_field %>
 		<input type="text" name="q" />
-		<input type="submit" value="search" id="search-button" class="btn btn-primary"/>
+		<input type="submit" value="Search" id="search-button" class="btn btn-primary"/>
+		<%= link_to 'Clear', url_for(:job_offers, :latest), :class => "btn btn-inverse" %>
 	</form>
 </div>
 
