@@ -27,5 +27,14 @@ describe 'JobApplicationsController' do
 
       expect(last_response.body).to include('You have not applied to any offer yet.')
     end
+
+    context 'when there is no logged in user' do
+      xit 'redirects to the login page' do
+        get '/job_applications/history'
+
+        expect(last_response).to be_redirect
+        expect(last_response.location).to end_with('/login')
+      end
+    end
   end
 end
