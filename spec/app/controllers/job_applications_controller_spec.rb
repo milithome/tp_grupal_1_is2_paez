@@ -15,5 +15,17 @@ describe 'JobApplicationsController' do
 
       expect(last_response).to be_ok
     end
+
+    xit 'should render job_applications/history' do
+      expect_any_instance_of(JobVacancy::App).to receive(:render).with('job_applications/history')
+
+      get '/job_applications/history', {}, signed_in_session
+    end
+
+    xit 'tells the applicant they have not applied to any offer' do
+      get '/job_applications/history', {}, signed_in_session
+
+      expect(last_response.body).to include('You have not applied to any offer yet.')
+    end
   end
 end
