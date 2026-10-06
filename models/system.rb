@@ -38,6 +38,10 @@ class System
     }
   end
 
+  def applications_for(email)
+    @job_application_repository.find_by_email(email)
+  end
+
   private
 
   def empty_fields?(application_params)

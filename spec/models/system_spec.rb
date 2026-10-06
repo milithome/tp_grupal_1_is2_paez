@@ -101,6 +101,13 @@ describe System do
     end
   end
 
+  describe 'Application history' do
+    it 'is empty when no application has been made' do
+      allow(job_application_repository).to receive(:find_by_email).and_return([])
+      expect(system.applications_for('Offerer@test.com').empty?).to eq true
+    end
+  end
+
   def valid_application
     allow(job_offer_repository).to receive(:find).with(10).and_return(job_offer)
     allow(job_application_repository).to receive(:already_applied?).and_return(false)
