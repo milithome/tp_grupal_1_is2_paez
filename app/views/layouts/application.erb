@@ -30,10 +30,11 @@
                 <li><%= link_to 'Job offers', url_for(:job_offers, :latest) %></li>
 
                 <% if signed_in? %>
-                <li><%= link_to 'New Offer', url_for(:job_offers, :new) %></li>
-                <li><%= link_to 'My Offers', url_for(:job_offers, :my) %></li>
+                  <li><%= link_to 'New Offer', url_for(:job_offers, :new) %></li>
+                  <li><%= link_to 'My Offers', url_for(:job_offers, :my) %></li>
+                  <li><%= link_to 'My postulations', url_for(:job_applications, :history) %></li>
 
-								<% end %>
+                <% end %>
 								<% if signed_in? %>
 								<li><%= link_to 'Logout', url_for(:sessions, :destroy) %></li>
 								<% else%>
