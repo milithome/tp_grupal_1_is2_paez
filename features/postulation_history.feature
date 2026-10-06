@@ -7,7 +7,7 @@ Feature: Postulation history
   Background:
     Given I am logged in with my email "Pepito@email.com"
     And A "Web Programmer" offer exists in the offers list
-    And < agregar la otra oferta existente >
+    And A "Web Developer" offer exists in the offers list
     And Today is "2026-05-05"
 
   Scenario: PH6-01 There are no applications
