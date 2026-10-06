@@ -16,7 +16,7 @@ describe 'JobApplicationsController' do
       expect(last_response).to be_ok
     end
 
-    xit 'should render job_applications/history' do
+    it 'should render job_applications/history' do
       expect_any_instance_of(JobVacancy::App).to receive(:render).with('job_applications/history')
 
       get '/job_applications/history', {}, signed_in_session
