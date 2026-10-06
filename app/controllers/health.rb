@@ -17,4 +17,10 @@ JobVacancy::App.controllers :health do
     JobOfferRepository.new.delete_all
     UserRepository.new.delete_all
   end
+
+  get :date do
+    date = Date.parse(params[:date])
+    JobVacancy::App.set :date_provider, FixedDateProvider.new(date)
+    status 204
+  end
 end
