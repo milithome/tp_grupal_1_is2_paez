@@ -114,5 +114,13 @@ describe JobApplicationRepository do
         expect(postulation).to have_attributes(applicant_attributes)
       end
     end
+
+    context 'when the email differs only in letter casing' do
+      before(:each) { repository.save(application) }
+
+      xit 'finds the postulations' do
+        expect(repository.find_by_email('JUAN@EXAMPLE.COM')).not_to be_empty
+      end
+    end
   end
 end
