@@ -104,5 +104,15 @@ describe JobApplicationRepository do
         expect(repository.find_by_email('juan@example.com')).to be_empty
       end
     end
+
+    context 'when the applicant has postulations' do
+      before(:each) { repository.save(application) }
+
+      xit 'returns the postulations for the applicant' do
+        postulation = repository.find_by_email('juan@example.com').first
+
+        expect(postulation).to have_attributes(applicant_attributes)
+      end
+    end
   end
 end
