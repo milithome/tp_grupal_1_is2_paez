@@ -2,4 +2,24 @@
 
 <% if @postulations.empty? %>
   <div class="alert">You have not applied to any offer yet.</div>
+<% else %>
+  <table class="table table-bordered">
+		<tr>
+			<th>Title</th>
+			<th>Date</th>
+		</tr>
+		<% @postulations.each do |postulation| %>
+
+		<tr>
+			<td>
+				<%= postulation.title %>
+			</td>
+			<td>
+				<%= postulation.date %>
+			</td>
+		</tr>
+
+	<% end %>
+
+	</table>
 <% end %>
