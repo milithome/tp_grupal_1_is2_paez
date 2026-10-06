@@ -6,6 +6,14 @@ class JobApplicationRepository < BaseRepository
     load_collection(dataset.where(job_offer_id: job_offer.id))
   end
 
+  def find_by_email(email)
+    load_collection(
+      dataset
+        .where(applicant_email: email)
+        .order(Sequel.desc(:created_on), Sequel.asc(:id))
+    )
+  end
+
   def already_applied?(email, job_offer)
     dataset.where(
       job_offer_id: job_offer.id
