@@ -114,6 +114,19 @@ describe System do
       applications = system.applications_for('applicant@test.com')
       assert_history_entry(applications[0], 'Title1', 'applicant@test.com', Date.new(2026, 5, 5).to_date)
     end
+
+    it 'returns the offers sorted from latest to oldest' do
+      allow_multiple_history_entrys_on_double
+      applications = system.applications_for('applicant@test.com')
+      assert_history_entry(applications[1], 'Title2', 'applicant@test.com', Date.new(2026, 5, 6).to_date)
+      assert_history_entry(applications[0], 'Title1', 'applicant@test.com', Date.new(2026, 5, 5).to_date)
+    end
+  end
+
+  def allow_multiple_history_entrys_on_double
+    allow(job_application_repository).to receive(:find_by_email)
+      .and_return([create_application('Title1', current_date: Date.new(2026, 5, 5)),
+                   create_application('Title2', current_date: Date.new(2026, 5, 6))])
   end
 
   def assert_history_entry(entry, title, email, date)

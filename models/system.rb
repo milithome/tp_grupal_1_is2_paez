@@ -44,6 +44,7 @@ class System
     applications.each do |application|
       historial << HistoryEntry.new(application.job_offer.title, application.applicant_email, application.created_on)
     end
+    historial.sort { |a, b| b.date <=> a.date }
 
     historial
   end
