@@ -9,7 +9,6 @@ Feature: Postulation history
     And a "Web Developer" offer exists in the offers list
     And today is "2026-05-05"
 
-  @wip
   Scenario: PH6-01 There are no applications
     When I access the postulation history
     Then I should see message telling me I have not applied
