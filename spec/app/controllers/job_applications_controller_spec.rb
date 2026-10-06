@@ -29,7 +29,7 @@ describe 'JobApplicationsController' do
     end
 
     context 'when there is no logged in user' do
-      xit 'redirects to the login page' do
+      it 'redirects to the login page' do
         get '/job_applications/history'
 
         expect(last_response).to be_redirect
