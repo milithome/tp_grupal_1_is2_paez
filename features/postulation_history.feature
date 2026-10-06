@@ -21,6 +21,6 @@ Feature: Postulation history
   Scenario: PH6-03 Applications are ordered from newest to oldest.
     Given I applied to "Web Programmer" on "2026-05-04" with mail "Pepito@email.com"
     Given I applied to "Web Developer" on "2026-05-05" with mail "Pepito@email.com"
-    When I access my applications history
+    When I access the postulation history
     Then I should see my postulation for "Web Developer" as the 1st postulation in the history
     And I should see my postulation for "Web Programmer" as the 2nd postulation in the history
