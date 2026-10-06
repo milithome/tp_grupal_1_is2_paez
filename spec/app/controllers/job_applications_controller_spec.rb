@@ -22,7 +22,7 @@ describe 'JobApplicationsController' do
       get '/job_applications/history', {}, signed_in_session
     end
 
-    xit 'tells the applicant they have not applied to any offer' do
+    it 'tells the applicant they have not applied to any offer' do
       get '/job_applications/history', {}, signed_in_session
 
       expect(last_response.body).to include('You have not applied to any offer yet.')
