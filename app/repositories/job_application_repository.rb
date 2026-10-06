@@ -9,7 +9,7 @@ class JobApplicationRepository < BaseRepository
   def find_by_email(email)
     load_collection(
       dataset
-        .where(applicant_email: email)
+        .where(Sequel.function(:lower, :applicant_email) => email.downcase)
         .order(Sequel.desc(:created_on), Sequel.asc(:id))
     )
   end

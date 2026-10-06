@@ -118,7 +118,7 @@ describe JobApplicationRepository do
     context 'when the email differs only in letter casing' do
       before(:each) { repository.save(application) }
 
-      xit 'finds the postulations' do
+      it 'finds the postulations' do
         expect(repository.find_by_email('JUAN@EXAMPLE.COM')).not_to be_empty
       end
     end
