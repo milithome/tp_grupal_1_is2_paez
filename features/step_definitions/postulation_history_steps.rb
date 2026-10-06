@@ -51,11 +51,14 @@ Given('I applied to {string} on {string} with mail {string}') do |string, string
   click_button('Apply')
 end
 
-# TODO: Get array from this two and then compare position indexes
-Then('I should see my postulation for {string} as the 1st postulation in the history') do |_string|
-  pending # Write code here that turns the phrase above into concrete actions
+Then('I should see my postulation for {string} as the 1st postulation in the history') do |string|
+  rows = all('tr:has(td)')
+
+  expect(rows[0]).to have_css('td:nth-child(1)', text: string)
 end
 
-Then('I should see my postulation for {string} as the 2nd postulation in the history') do |_string|
-  pending # Write code here that turns the phrase above into concrete actions
+Then('I should see my postulation for {string} as the 2nd postulation in the history') do |string|
+  rows = all('tr:has(td)')
+
+  expect(rows[1]).to have_css('td:nth-child(1)', text: string)
 end
