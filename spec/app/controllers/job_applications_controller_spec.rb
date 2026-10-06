@@ -10,7 +10,7 @@ describe 'JobApplicationsController' do
   let(:signed_in_session) { { 'rack.session' => { 'current_user' => current_user.id } } }
 
   describe 'get :history' do
-    xit 'should response ok' do
+    it 'should response ok' do
       get '/job_applications/history', {}, signed_in_session
 
       expect(last_response).to be_ok
