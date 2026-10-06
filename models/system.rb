@@ -39,7 +39,13 @@ class System
   end
 
   def applications_for(email)
-    @job_application_repository.find_by_email(email)
+    applications = @job_application_repository.find_by_email(email)
+    historial = []
+    applications.each do |application|
+      historial << HistoryEntry.new(application.job_offer.title, application.applicant_email, application.created_on)
+    end
+
+    historial
   end
 
   private

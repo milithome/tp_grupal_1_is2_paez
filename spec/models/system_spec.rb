@@ -106,6 +106,20 @@ describe System do
       allow(job_application_repository).to receive(:find_by_email).and_return([])
       expect(system.applications_for('Offerer@test.com').empty?).to eq true
     end
+
+    it 'has one offer which was previously applied on' do
+      allow(job_application_repository).to receive(:find_by_email)
+        .and_return([create_application('Title1',
+                                        current_date: Date.new(2026, 5, 5))])
+      applications = system.applications_for('applicant@test.com')
+      assert_history_entry(applications[0], 'Title1', 'applicant@test.com', Date.new(2026, 5, 5).to_date)
+    end
+  end
+
+  def assert_history_entry(entry, title, email, date)
+    expect(entry.title).to eq title
+    expect(entry.email).to eq email
+    expect(entry.date.to_date).to eq date.to_date
   end
 
   def valid_application
@@ -116,6 +130,20 @@ describe System do
 
   def owner
     instance_double(User, id: 1, email: 'Offerer@test.com')
+  end
+
+  def create_application(offer_title, current_date: nil)
+    values = {
+      applicant_name: 'John',
+      applicant_surname: 'Smith',
+      applicant_birthdate: '2005-08-09',
+      applicant_email: 'applicant@test.com',
+      job_offer: JobOffer.new(title: offer_title)
+    }
+
+    application = JobApplication.create_for(values, current_date:)
+    application.created_on = current_date
+    application
   end
 
   def valid_params
