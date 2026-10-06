@@ -97,4 +97,12 @@ describe JobApplicationRepository do
       end
     end
   end
+
+  describe '#find_by_email' do
+    context 'when the applicant has no postulations' do
+      xit 'returns an empty collection' do
+        expect(repository.find_by_email('juan@example.com')).to be_empty
+      end
+    end
+  end
 end
