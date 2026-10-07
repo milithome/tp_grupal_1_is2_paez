@@ -13,14 +13,18 @@ JobVacancy::App.controllers :health do
     Version.current
   end
 
+  get :date do
+    if params[:date] == 'actual'
+      JobVacancy::App.set :date_provider, RealDateProvider.new
+    else
+      JobVacancy::App.set :date_provider, FixedDateProvider.new(Date.parse(params[:date]))
+    end
+    status 204
+  end
+
   get :reset do
     JobOfferRepository.new.delete_all
     UserRepository.new.delete_all
-  end
-
-  get :date do
-    date = Date.parse(params[:date])
-    JobVacancy::App.set :date_provider, FixedDateProvider.new(date)
-    status 204
+    JobVacancy::App.set :date_provider, RealDateProvider.new
   end
 end
