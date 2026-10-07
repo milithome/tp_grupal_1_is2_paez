@@ -3,9 +3,6 @@ APPLICANT_NAME = 'Applicant'.freeze
 HISTORY_LINK = 'My postulations'.freeze
 NO_POSTULATIONS_MESSAGE = 'You have not applied to any offer yet.'.freeze
 
-DEFAULT_SURNAME = 'Smith'.freeze
-DEFAULT_BIRTHDATE = '2005-08-09'.freeze
-
 def create_user_with_email(email)
   user = User.new(name: APPLICANT_NAME, email:, password: APPLICANT_PASSWORD)
   UserRepository.new.save(user)
@@ -37,17 +34,18 @@ Then('I should see my postulation for {string} with date {string}') do |string, 
   page.should have_content(string2)
 end
 
-Given('I applied to {string} on {string} with mail {string}') do |string, string2, string3|
-  within('tr', string) do
+Given('I applied to {string} on {string} with mail {string}') do |job_title, date, email|
+  page.driver.post('/date', date:)
+  visit '/job_offers'
+
+  within('tr', text: job_title) do
     click_link('Apply')
   end
 
-  fill_in('job_application_form[applicant_email]', with: string3)
+  fill_in('job_application_form[applicant_email]', with: email)
   fill_in('job_application_form[applicant_name]', with: APPLICANT_NAME)
   fill_in('job_application_form[applicant_surname]', with: DEFAULT_SURNAME)
   fill_in('job_application_form[applicant_birthdate]', with: DEFAULT_BIRTHDATE)
-
-  page.driver.post('/date', string2)
   click_button('Apply')
 end
 
