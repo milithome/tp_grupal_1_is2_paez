@@ -125,4 +125,13 @@ describe JobApplicationRepository do
       end
     end
   end
+
+  describe '#save' do
+    it 'preserves the application timestamps' do
+      repository.save(application)
+      persisted_application = repository.find(application.id)
+      expect(persisted_application.created_on).to eq(application.created_on)
+      expect(persisted_application.updated_on).to eq(application.updated_on)
+    end
+  end
 end

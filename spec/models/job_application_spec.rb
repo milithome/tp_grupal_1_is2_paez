@@ -100,5 +100,24 @@ describe JobApplication do
     it 'should set job offer' do
       expect(job_application.job_offer).to eq(job_offer)
     end
+
+    it 'should set current_date' do
+      date = Date.new(2026, 8, 8)
+      application = create_application(current_date: date)
+      expect(application.current_date).to eq(date)
+    end
+
+    it 'requires a current date' do
+      attributes = { applicant_name: 'John', applicant_surname: 'Smith', applicant_birthdate: '2005-08-09',
+                     applicant_email: 'applicant@test.com', job_offer: }
+      expect { described_class.create_for(attributes) }.to raise_error(ArgumentError)
+    end
+
+    it 'should set the current date as created_on and updated_on' do
+      date = Date.new(2026, 8, 8)
+      application = create_application(current_date: date)
+      expect(application.created_on).to eq(date)
+      expect(application.updated_on).to eq(date)
+    end
   end
 end
