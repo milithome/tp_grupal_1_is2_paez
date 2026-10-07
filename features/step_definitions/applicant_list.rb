@@ -10,7 +10,8 @@ Given(/^an applicant has applied to the "(.*?)" offer$/) do |offer_title|
       applicant_birthdate: '2005-08-09',
       applicant_email: 'applicant@test.com',
       job_offer: offer
-    }
+    },
+    current_date: Date.new(2025, 1, 15)
   )
 
   JobApplicationRepository.new.save(@applicant)
@@ -28,7 +29,8 @@ Given(/^someone applied with the email "([^"]*)"$/) do |email|
       applicant_birthdate: '2000-01-01',
       applicant_email: email,
       job_offer: offer
-    }
+    },
+    current_date: Date.new(2025, 1, 15)
   )
 
   JobApplicationRepository.new.save(applicant)

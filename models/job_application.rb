@@ -54,8 +54,12 @@ class JobApplication
     validate!
   end
 
-  def self.create_for(data, current_date: nil)
-    new(data.merge(current_date:))
+  def self.create_for(data, current_date:)
+    new(data.merge(
+          current_date:,
+          created_on: current_date,
+          updated_on: current_date
+        ))
   end
 
   private

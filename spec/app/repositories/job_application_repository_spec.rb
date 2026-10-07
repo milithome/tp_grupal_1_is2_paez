@@ -28,7 +28,8 @@ describe JobApplicationRepository do
         applicant_birthdate: '1990-01-15',
         applicant_email: 'juan@example.com',
         job_offer:
-      }
+      },
+      current_date: Date.new(2025, 1, 15)
     )
   end
 
@@ -85,7 +86,8 @@ describe JobApplicationRepository do
             applicant_birthdate: '1990-01-15',
             applicant_email: 'JOSE@EXAMPLE.COM',
             job_offer:
-          }
+          },
+          current_date: Date.new(2025, 1, 15)
         )
         repository.save(uppercase_email_application)
       end
