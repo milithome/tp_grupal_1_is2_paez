@@ -21,7 +21,7 @@ Feature: Birthdate on Registration
       Then I should see an error message
 
   Rule: Maximum age is 99
-    @wip
+
     Scenario: US9-04 Register a user over 99 years old
       When I signup with birthdate "1926-12-31"
       Then I should see an error message
