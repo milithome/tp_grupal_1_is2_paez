@@ -135,7 +135,7 @@ describe User do
   describe 'maximum age' do
     let(:current_date) { Date.new(2026, 1, 1) }
 
-    xit 'should be invalid when user is over 99 years old' do
+    it 'should be invalid when user is over 99 years old' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
                                  password: 'Abcd123$', birthdate: '1926-12-31',
                                  current_date:)

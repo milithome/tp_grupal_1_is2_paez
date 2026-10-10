@@ -11,12 +11,15 @@ class User
 
   LEGAL_AGE = 18
 
+  MAX_AGE = 99
+
   MONTHS = 12
 
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
                                               message: 'invalid' }
   validate :adult?
+  validate :maximum_age?
   validates :password, format: { with: VALID_PASSWORD_REGEX, message: 'doesn\'t meet requirements' }, allow_nil: true
 
   def initialize(data = {})
@@ -48,6 +51,18 @@ class User
     if parsed > (current_date << (LEGAL_AGE * MONTHS))
       errors.add(:base, :underage,
                  message: "Applicants must be at least #{LEGAL_AGE} years old")
+    end
+  end
+
+  def maximum_age?
+    return unless current_date && birthdate
+
+    parsed = parsed_birthdate
+    return unless parsed
+
+    if parsed < (current_date << (MAX_AGE * MONTHS))
+      errors.add(:base, :too_old,
+                 message: "Applicants must be at most #{MAX_AGE} years old")
     end
   end
 
