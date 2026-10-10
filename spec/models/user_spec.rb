@@ -119,4 +119,16 @@ describe User do
       expect(user.birthdate).to eq '2007-12-31'
     end
   end
+
+  describe 'legal age' do
+    let(:current_date) { Date.new(2026, 1, 1) }
+
+    xit 'should be invalid when user is under 18 years old' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'Abcd123$', birthdate: '2008-01-02',
+                                 current_date:)
+      expect(user.valid?).to eq false
+      expect(user.errors[:base]).to include('Applicants must be at least 18 years old')
+    end
+  end
 end
