@@ -15,7 +15,7 @@ Feature: Birthdate on Registration
     Scenario: US9-02 Register a user exactly 18 years old
       When I signup with birthdate "2008-01-01"
       Then I should see a confirmation message
-    @wip
+
     Scenario: US9-03 Register a user younger than 18
       When I signup with birthdate "2008-01-02"
       Then I should see an error message
