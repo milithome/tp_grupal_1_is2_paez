@@ -8,7 +8,6 @@ Feature: Birthdate on Registration
     And I access the signup page
 
   Rule: Only users 18 or older can register
-    @wip
     Scenario: US9-01 Register a user older than 18
       When I signup with birthdate "2007-12-31"
       Then I should see a confirmation message
