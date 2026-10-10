@@ -143,4 +143,16 @@ describe User do
       expect(user.errors[:base]).to include('Applicants must be at most 99 years old')
     end
   end
+
+  describe 'birthdate format' do
+    let(:current_date) { Date.new(2026, 1, 1) }
+
+    xit 'should be invalid when birthdate has invalid format' do
+      user = described_class.new(name: 'John Doe', email: 'john@doe.com',
+                                 password: 'Abcd123$', birthdate: '01-01-2000',
+                                 current_date:)
+      expect(user.valid?).to eq false
+      expect(user.errors[:birthdate]).to include('must use YYYY-MM-DD format')
+    end
+  end
 end
