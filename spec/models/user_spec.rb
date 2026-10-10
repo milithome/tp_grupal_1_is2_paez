@@ -111,7 +111,7 @@ describe User do
   end
 
   describe 'registration with birthdate' do
-    xit { is_expected.to respond_to(:birthdate) }
+    it { is_expected.to respond_to(:birthdate) }
 
     xit 'should set birthdate' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',

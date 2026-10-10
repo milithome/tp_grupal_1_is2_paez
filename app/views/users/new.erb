@@ -10,6 +10,8 @@
       <li>Include an uppercase letter, a lowercase letter, a number, and a special character: ! " # $ % & _ -</li>
     </ul>
   </div>
+  <%= f.label :birthdate %>
+  <%= f.text_field :birthdate, type: 'date' %>
   <%= f.password_field :password %>
   <%= f.label :password_confirmation %>
   <%= f.password_field :password_confirmation %>

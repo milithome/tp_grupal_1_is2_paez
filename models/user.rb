@@ -1,7 +1,7 @@
 class User
   include ActiveModel::Validations
 
-  attr_accessor :id, :name, :email, :password, :crypted_password, :updated_on, :created_on
+  attr_accessor :id, :name, :email, :birthdate, :password, :crypted_password, :updated_on, :created_on
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
