@@ -8,7 +8,7 @@ JobVacancy::App.controllers :users do
     password_confirmation = params[:user][:password_confirmation]
     params[:user].reject! { |k, _| k == 'password_confirmation' }
 
-    @user = User.new(params[:user])
+    @user = User.new(params[:user].merge(current_date: settings.date_provider.today))
 
     if params[:user][:password] == password_confirmation
       if UserRepository.new.save(@user)

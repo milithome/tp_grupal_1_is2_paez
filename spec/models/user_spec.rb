@@ -113,7 +113,7 @@ describe User do
   describe 'registration with birthdate' do
     it { is_expected.to respond_to(:birthdate) }
 
-    xit 'should set birthdate' do
+    it 'should set birthdate' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
                                  password: 'Abcd123$', birthdate: '2007-12-31')
       expect(user.birthdate).to eq '2007-12-31'
