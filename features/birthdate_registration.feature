@@ -25,7 +25,7 @@ Feature: Birthdate on Registration
     Scenario: US9-04 Register a user over 99 years old
       When I signup with birthdate "1926-12-31"
       Then I should see an error message
-    @wip
+
     Scenario: US9-05 Register a user exactly 99 years old
       When I signup with birthdate "1927-01-01"
       Then I should see a confirmation message
