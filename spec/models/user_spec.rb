@@ -147,7 +147,7 @@ describe User do
   describe 'birthdate format' do
     let(:current_date) { Date.new(2026, 1, 1) }
 
-    xit 'should be invalid when birthdate has invalid format' do
+    it 'should be invalid when birthdate has invalid format' do
       user = described_class.new(name: 'John Doe', email: 'john@doe.com',
                                  password: 'Abcd123$', birthdate: '01-01-2000',
                                  current_date:)

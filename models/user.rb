@@ -20,6 +20,7 @@ class User
                                               message: 'invalid' }
   validate :adult?
   validate :maximum_age?
+  validate :birthdate_format?
   validates :password, format: { with: VALID_PASSWORD_REGEX, message: 'doesn\'t meet requirements' }, allow_nil: true
 
   def initialize(data = {})
@@ -64,6 +65,13 @@ class User
       errors.add(:base, :too_old,
                  message: "Applicants must be at most #{MAX_AGE} years old")
     end
+  end
+
+  def birthdate_format?
+    return if birthdate.nil? || birthdate.strip.empty?
+    return if parsed_birthdate
+
+    errors.add(:birthdate, 'must use YYYY-MM-DD format')
   end
 
   private
