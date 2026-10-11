@@ -31,7 +31,6 @@ Feature: Birthdate on Registration
       Then I should see a confirmation message
 
   Rule: Birthdate must use YYYY-MM-DD format
-    @wip
     Scenario: US9-06 Birthdate with invalid format
       When I signup with birthdate "01-01-2000"
       Then I should see an error message
