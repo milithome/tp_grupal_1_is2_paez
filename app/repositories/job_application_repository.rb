@@ -22,6 +22,10 @@ class JobApplicationRepository < BaseRepository
     ).any?
   end
 
+  def destroy_by_job_offer(job_offer)
+    dataset.where(job_offer_id: job_offer.id).delete
+  end
+
   protected
 
   def load_object(record)

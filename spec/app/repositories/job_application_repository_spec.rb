@@ -134,4 +134,25 @@ describe JobApplicationRepository do
       expect(persisted_application.updated_on).to eq(application.updated_on)
     end
   end
+
+  def second_application
+    JobApplication.create_for(
+      applicant_attributes.merge(applicant_name: 'Maria',
+                                 applicant_surname: 'Lopez',
+                                 applicant_email: 'maria@example.com',
+                                 job_offer:),
+      current_date: Date.new(2025, 1, 15)
+    )
+  end
+
+  describe '#delete' do
+    it 'deletes all applications for the specified offer' do
+      repository.save(application)
+      repository.save(second_application)
+
+      repository.destroy_by_job_offer(job_offer)
+
+      expect(repository.find_by_job_offer(job_offer)).to be_empty
+    end
+  end
 end

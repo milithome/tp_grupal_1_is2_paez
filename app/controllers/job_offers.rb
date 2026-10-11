@@ -127,6 +127,7 @@ JobVacancy::App.controllers :job_offers do
 
   delete :destroy do
     @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    JobApplicationRepository.new.destroy_by_job_offer(@job_offer)
     if JobOfferRepository.new.destroy(@job_offer)
       flash[:success] = 'Offer deleted'
     else
