@@ -14,6 +14,8 @@ JobVacancy::App.controllers :health do
   end
 
   get :date do
+    halt 401, 'Not allowed' if ENV['TESTING_FEATURES'] == 'disabled'
+
     if params[:date] == 'actual'
       JobVacancy::App.set :date_provider, RealDateProvider.new
     else
