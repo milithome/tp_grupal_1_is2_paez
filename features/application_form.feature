@@ -5,6 +5,7 @@ Feature: Application Form
 
   Background:
     Given only a "Web Programmer" offer exists in the offers list
+    Given I logged with email "applicant@test.com" and password "Abcd123$"
     Given I access the offers list page
 
   Rule: Mandatory fields

@@ -53,6 +53,10 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :apply, with: :offer_id do
+    unless signed_in?
+      flash[:error] = 'You need to be logged in to apply for an offer'
+      redirect '/job_offers'
+    end
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
     @job_application = JobApplicationForm.new
     # TODO: validate the current user is the owner of the offer

@@ -5,6 +5,7 @@ I want the applicants to be above 18 years old
 
 Rule: The applicant must be at least 18 years old
    Background:
+     Given I logged with email "applicant@test.com" and password "Abcd123$" 
      Given only a "Web Programmer" offer exists in the offers list
      Given today is "2026-01-01"
      And I access the offers list page
