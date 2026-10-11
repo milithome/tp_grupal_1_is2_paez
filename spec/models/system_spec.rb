@@ -86,14 +86,12 @@ describe System do
     end
   end
 
-  describe '#cv_link' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+  describe '#cv_link' do
     before(:each) do
       valid_application
     end
 
-    let(:mail_path) { "#{Padrino.root}/tmp/#{owner.email}" }
-
-    it 'Sends email to the offerer without cv link when no cv is attached' do
+    it 'applies successfully to the offer and triggers the notification sender' do
       expect(notification_sender).to receive(:call)
       expect(notification_sender).to receive(:send_cv)
 

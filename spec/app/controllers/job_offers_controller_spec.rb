@@ -1,18 +1,14 @@
 require 'integration_spec_helper'
 
 describe 'JobOffersController' do
-  let(:current_user) do
+  let(:signed_in_session) do
     user = User.new(
       name: 'Joe',
       email: 'joe@doe.com',
       crypted_password: 'secure_pwd'
     )
     UserRepository.new.save(user)
-    user
-  end
-
-  let(:signed_in_session) do
-    { 'rack.session' => { 'current_user' => current_user.id } }
+    { 'rack.session' => { 'current_user' => user.id } }
   end
 
   describe 'get :new' do
@@ -31,7 +27,7 @@ describe 'JobOffersController' do
     end
   end
 
-  describe 'post :apply' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+  describe 'post :apply' do
     let(:offerer_owner) { instance_double(User, email: 'Offerer@test.com') }
     let(:job_offer) do
       instance_double(JobOffer, id: 1, owner: offerer_owner)
@@ -75,7 +71,7 @@ describe 'JobOffersController' do
       submit_application
     end
 
-    context 'when the candidate already applied to the job offer' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    context 'when the candidate already applied to the job offer' do
       before(:each) do
         allow(job_application_repository).to receive(:already_applied?)
           .with('applicant@test.com', job_offer)
