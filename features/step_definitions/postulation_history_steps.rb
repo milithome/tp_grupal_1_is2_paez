@@ -35,7 +35,7 @@ Then('I should see my postulation for {string} with date {string}') do |string, 
 end
 
 Given('I applied to {string} on {string} with mail {string}') do |job_title, date, email|
-  page.driver.post('/date', date:)
+  page.driver.get('/health/date', date:)
   visit '/job_offers'
 
   within('tr', text: job_title) do
