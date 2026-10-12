@@ -41,10 +41,8 @@ Rule: Display experience requirement on offer pages
         When I access the offers list page
         Then I should see the offer with '5 years' as the year requirement
 
-    @wip
     Scenario: US7-05 Show experience in owner's offers list
         Given I create a 'Backend Developer' offer with '5' years of experience required
-        And I activate the offer
         When I access my offers
         Then I should see the offer with '5 years' as the year requirement
 

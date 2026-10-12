@@ -3,6 +3,7 @@
 	<tr>
 		<th>Title</th>
 		<th>Location</th>
+		<th>Required Experience</th>
 		<th>Description</th>
 		<th>Is active</th>
 		<th>Actions</th>
@@ -15,6 +16,15 @@
 		</td>
 		<td>
 			<%= offer.location %>
+		</td>
+		<td>
+			<% if offer.exp_years > 1 %>
+				<%= "#{offer.exp_years} years" %>
+			<% elsif offer.exp_years == 1 %>
+				<%= "#{offer.exp_years} year" %>
+			<% else %>
+				<%= "None" %>
+			<% end %>
 		</td>
 		<td>
 			<%= offer.description %>
