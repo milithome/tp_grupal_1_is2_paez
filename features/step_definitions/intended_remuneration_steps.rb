@@ -33,6 +33,14 @@ When('I apply to the offer') do
   click_button('Apply')
 end
 
+Then('the offerer receives an email with {string} as my intended remuneration') do |string|
+  check_remuneration_on_email('offerer@test.com', string)
+end
+
+Then('I get an email with {string} as my intended remuneration') do |string|
+  check_remuneration_on_email('applicant@test.com', string)
+end
+
 def check_remuneration_on_email(email, remuneration)
   mail_path = "#{Padrino.root}/tmp/emails/#{email}"
   File.exist?(mail_path).should be true
