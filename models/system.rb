@@ -56,7 +56,7 @@ class System
     return true if remuneration.nil?
 
     remuneration = remuneration.to_i
-    return false if remuneration < 1000
+    return false if (remuneration < 1000) || (remuneration > 10_000)
 
     true
   end

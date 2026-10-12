@@ -136,6 +136,11 @@ describe System do
       application_params = valid_params_with_rem('999')
       expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
     end
+
+    it 'returns error when intended remuneration is greater than 10000' do
+      application_params = valid_params_with_rem('10001')
+      expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
+    end
   end
 
   def allow_multiple_history_entrys_on_double
