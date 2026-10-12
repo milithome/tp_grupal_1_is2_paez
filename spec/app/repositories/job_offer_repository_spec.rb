@@ -42,4 +42,22 @@ describe JobOfferRepository do
       expect(not_updated_offer.is_active).to eq true
     end
   end
+
+  describe '#save' do
+    it 'preserves the experience years' do
+      offer = offer_with_experience
+      repository.save(offer)
+      persisted_offer = repository.find(offer.id)
+      expect(persisted_offer.exp_years).to eq offer.exp_years
+    end
+  end
+
+  def offer_with_experience
+    JobOffer.new(
+      title: 'Backend Developer',
+      exp_years: 5,
+      is_active: true,
+      user_id: owner.id
+    )
+  end
 end
