@@ -46,21 +46,18 @@ Rule: Display experience requirement on offer pages
         When I access my offers
         Then I should see the offer with '5 years' as the year requirement
 
-    @wip
     Scenario: US7-06 Show 0 years of experience as None in lists
         Given I create a 'Frontend Developer' offer with '0' years of experience required
         And I activate the offer
         When I access the offers list page
         Then I should see the offer with 'None' as the year requirement
 
-    @wip
     Scenario: US7-07 Show no experience as None in lists
         Given I create a 'Frontend Developer' offer without indicating experience
         And I activate the offer
         When I access the offers list page
         Then I should see the offer with 'None' as the year requirement
 
-    @wip
     Scenario: US7-08 Show 1 year of experience as singular in lists
         Given I create a 'Frontend Developer' offer with '1' year of experience required
         And I activate the offer
