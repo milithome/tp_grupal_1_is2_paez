@@ -8,12 +8,10 @@ Background:
   And I access the new offer page
 
 Rule: Validate experience numeric range when provided
-    @wip
     Scenario: US7-01 Create offer without indicating experience
         When I create a 'Web Programmer' offer without indicating experience
         Then I should see a offer created confirmation message
 
-    @wip
     Scenario Outline: US7-02 Create offer with valid experience
         When I create a 'Web Programmer' offer with '<years>' years of experience required
         Then I should see a offer created confirmation message
