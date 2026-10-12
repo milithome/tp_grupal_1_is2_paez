@@ -3,14 +3,17 @@ class JobOffer
 
   attr_accessor :id, :user, :user_id, :title,
                 :location, :description, :is_active,
+                :exp_years,
                 :updated_on, :created_on
 
   validates :title, presence: true
+  validate :exp_years_is_valid
 
   def initialize(data = {})
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
+    @exp_years = data[:exp_years]
     @description = data[:description]
     @is_active = data[:is_active]
     @updated_on = data[:updated_on]
@@ -37,5 +40,17 @@ class JobOffer
 
   def old_offer?
     (Date.today - updated_on) >= 30
+  end
+
+  private
+
+  def exp_years_is_valid
+    @exp_years = 0 if exp_years.to_s.strip.empty?
+
+    experience = Integer(exp_years, exception: false)
+
+    return if experience&.between?(0, 40)
+
+    errors.add(:exp_years, 'must be between 0 and 40')
   end
 end
