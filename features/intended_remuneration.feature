@@ -32,3 +32,13 @@ Feature: Intended remuneration
     When My intended remuneration is "a"
     And I apply to the offer
     Then I should see an error message
+
+  Scenario: US10-06 Email is sent to offerer with remuneration
+    When My intended remuneration is "5000"
+    And I apply to the offer
+    Then the offerer receives an email with "5000" as my intended remuneration
+
+  Scenario: US10-07 Email is sent to applicant with remuneration
+    When My intended remuneration is "5000"
+    And I apply to the offer
+    Then I get an email with "5000" as my intended remuneration
