@@ -126,9 +126,14 @@ describe System do
       valid_application
     end
 
-    it 'Application with intended remuneration fails when remuneration is negative' do
+    it 'returns error when intended remuneration fails when remuneration is negative' do
       application_params = valid_params_with_rem('-1000')
 
+      expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
+    end
+
+    it 'returns error when intended remuneration is less than 1000' do
+      application_params = valid_params_with_rem('999')
       expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
     end
   end

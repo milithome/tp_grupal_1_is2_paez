@@ -16,7 +16,7 @@ class System
 
     return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
     return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
-    return { status: :invalid_remuneration } unless application_params[:intended_remuneration].nil?
+    return { status: :invalid_remuneration } unless valid_remuneration?(application_params[:intended_remuneration])
 
     save_and_notify(job_offer, application_params)
   rescue ActiveModel::ValidationError => e
@@ -51,6 +51,15 @@ class System
   end
 
   private
+
+  def valid_remuneration?(remuneration)
+    return true if remuneration.nil?
+
+    remuneration = remuneration.to_i
+    return false if remuneration < 1000
+
+    true
+  end
 
   def empty_fields?(application_params)
     required_fields = %i[applicant_email applicant_birthdate applicant_name applicant_surname]
