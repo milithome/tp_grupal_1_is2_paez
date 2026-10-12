@@ -65,5 +65,5 @@ Rule: Display experience requirement on offer pages
     @wip
     Scenario: US7-08 Show 1 year of experience as singular in lists
         Given I create a 'Frontend Developer' offer with '1' year of experience required
-        When I access the offer details page
+        When I access the offers list page
         Then I should see the offer with '1 year' as the year requirement
