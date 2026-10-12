@@ -8,9 +8,7 @@ When(/^I create a '(.*?)' offer without indicating experience$/) do |offer_title
   fill_in('job_offer_form[description]', with: 'Remote')
   click_button('Create')
 
-  @title = JobOfferRepository.new.all.find do |offer|
-    offer.title == offer_title
-  end
+  @title = offer_title
 end
 
 When('I create a {string} offer with {string} year(s) of experience required') do |offer_title, exp_years|
@@ -20,9 +18,7 @@ When('I create a {string} offer with {string} year(s) of experience required') d
   fill_in('job_offer_form[description]', with: 'Remote')
   click_button('Create')
 
-  @title = JobOfferRepository.new.all.find do |offer|
-    offer.title == offer_title
-  end
+  @title = offer_title
 end
 
 Then(/^I should see the offer with '(.*?)' as the year requirement$/) do |requirement|

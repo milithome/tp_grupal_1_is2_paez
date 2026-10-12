@@ -23,7 +23,6 @@ Rule: Validate experience numeric range when provided
             | 39    |
             | 40    |
 
-    @wip
     Scenario Outline: US7-03 Reject offer with invalid experience
         When I create a 'Web Programmer' offer with '<years>' years of experience required
         Then I should see an error message
