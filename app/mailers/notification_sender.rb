@@ -1,5 +1,5 @@
 class NotificationSender
-  def call(job_application, cv_link)
+  def call(job_application, cv_link, _remuneration = 0)
     JobVacancy::App.deliver(
       :notification,
       :contact_info_email,
@@ -8,7 +8,7 @@ class NotificationSender
     )
   end
 
-  def send_cv(cv_link, offerer_email, job_application)
+  def send_cv(cv_link, offerer_email, job_application, _remuneration = 0)
     JobVacancy::App.deliver(
       :notification,
       :cv_link_email,

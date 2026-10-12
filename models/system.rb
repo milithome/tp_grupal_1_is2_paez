@@ -16,6 +16,7 @@ class System
 
     return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
     return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
+    return { status: :invalid_remuneration } unless application_params[:intended_remuneration].nil?
 
     save_and_notify(job_offer, application_params)
   rescue ActiveModel::ValidationError => e
@@ -71,8 +72,9 @@ class System
 
     return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
 
-    @notification_sender.call(application, application_params[:cv_link])
-    @notification_sender.send_cv(application_params[:cv_link], job_offer.owner.email, application)
+    @notification_sender.call(application, application_params[:cv_link], application_params[:intended_remuneration])
+    @notification_sender.send_cv(application_params[:cv_link], job_offer.owner.email, application,
+                                 application_params[:intended_remuneration])
 
     { status: :success, application: }
   end

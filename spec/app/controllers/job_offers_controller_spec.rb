@@ -64,9 +64,9 @@ describe 'JobOffersController' do
     it 'creates an application and sends a notification' do
       job_application = stub_application_creation
 
-      expect(notification_sender).to receive(:call).with(job_application, nil)
+      expect(notification_sender).to receive(:call).with(job_application, nil, nil)
 
-      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application)
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application, nil)
 
       submit_application
     end
@@ -94,7 +94,8 @@ describe 'JobOffersController' do
         applicant_name: 'John',
         applicant_surname: 'Smith',
         applicant_birthdate: '2005-08-09',
-        applicant_email: 'applicant@test.com'
+        applicant_email: 'applicant@test.com',
+        intended_remuneration: nil
       }
     end
 

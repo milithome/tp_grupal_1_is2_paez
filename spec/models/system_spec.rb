@@ -121,6 +121,18 @@ describe System do
     end
   end
 
+  describe 'Remuneration in application' do
+    before(:each) do
+      valid_application
+    end
+
+    it 'Application with intended remuneration fails when remuneration is negative' do
+      application_params = valid_params_with_rem('-1000')
+
+      expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
+    end
+  end
+
   def allow_multiple_history_entrys_on_double
     allow(job_application_repository).to receive(:find_by_email)
       .and_return([create_application('Title1', current_date: Date.new(2026, 5, 5)),
@@ -163,6 +175,16 @@ describe System do
       applicant_surname: 'Smith',
       applicant_birthdate: '2005-08-09',
       applicant_email: 'applicant@test.com'
+    }
+  end
+
+  def valid_params_with_rem(remuneration)
+    {
+      applicant_name: 'John',
+      applicant_surname: 'Smith',
+      applicant_birthdate: '2005-08-09',
+      applicant_email: 'applicant@test.com',
+      intended_remuneration: remuneration
     }
   end
 
