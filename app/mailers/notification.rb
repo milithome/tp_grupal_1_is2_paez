@@ -41,20 +41,20 @@
 #
 
 JobVacancy::App.mailer :notification do
-  email :contact_info_email do |job_application, cv_link|
+  email :contact_info_email do |job_application, cv_link, remuneration|
     from 'Job Vacancy <no_reply@jobvacancy.com.ar>'
     to job_application.applicant_email
     subject 'Job Application: Contact information'
-    locals(job_offer: job_application.job_offer, cv_link:)
+    locals(job_offer: job_application.job_offer, cv_link:, remuneration:)
     content_type :plain
     render 'notification/contant_info_email'
   end
 
-  email :cv_link_email do |cv_link, offerer_email, job_application|
+  email :cv_link_email do |cv_link, offerer_email, job_application, remuneration|
     from 'Job Vacancy <no_reply@jobvacancy.com.ar>'
     to offerer_email
     subject 'Job Application: Contact information'
-    locals(cv_link:, job_offer: job_application.job_offer)
+    locals(cv_link:, job_offer: job_application.job_offer, remuneration:)
     content_type :plain
     render 'notification/cv_link_email'
   end
