@@ -154,6 +154,14 @@ describe System do
       expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application, '5000')
       expect(apply_to_offer(application_params)).to include(status: :success)
     end
+
+    it 'sends the application email with default remuneration' do
+      application_params = valid_params_with_rem(nil)
+      job_application = stub_application_creation
+      expect(notification_sender).to receive(:call).with(job_application, nil, '1000')
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application, '1000')
+      expect(apply_to_offer(application_params)).to include(status: :success)
+    end
   end
 
   def allow_multiple_history_entrys_on_double

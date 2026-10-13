@@ -81,6 +81,8 @@ class System
   def save_and_notify(job_offer, application_params)
     application = build_application(job_offer, application_params)
 
+    application_params[:intended_remuneration] = '1000' if application_params[:intended_remuneration].nil?
+
     return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
 
     @notification_sender.call(application, application_params[:cv_link], application_params[:intended_remuneration])
