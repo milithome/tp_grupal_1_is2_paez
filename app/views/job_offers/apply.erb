@@ -18,6 +18,9 @@
   <%= f.label :cv_link %>
     <%= f.text_field :cv_link %>
 
+  <%= f.label :intended_remuneration, caption: 'Intended remuneration (USD)' %>
+    <%= f.text_field :intended_remuneration, placeholder: "1000" %>
+
   <hr/>
 
   <%= f.submit "Apply", :class => "btn btn-primary" %>
