@@ -1,4 +1,7 @@
 class System
+  MAXIMUM_REM = 10_000
+  MINIMUM_REM = 1000
+
   def initialize(
     job_offer_repository,
     job_application_repository,
@@ -58,13 +61,13 @@ class System
     return false if valid_number?(remuneration)
 
     remuneration = remuneration.to_i
-    return false if (remuneration < 1000) || (remuneration > 10_000)
+    return false if (remuneration < MINIMUM_REM) || (remuneration > MAXIMUM_REM)
 
     true
   end
 
   def valid_number?(remuneration)
-    remuneration.to_f.zero? && ((remuneration.to_i >= 1000) || (remuneration.to_i <= 10_000))
+    remuneration.to_f.zero? && ((remuneration.to_i >= MINIMUM_REM) || (remuneration.to_i <= MAXIMUM_REM))
   end
 
   def empty_fields?(application_params)
@@ -86,7 +89,7 @@ class System
     application = build_application(job_offer, application_params)
     remuneration = application_params[:intended_remuneration]
 
-    remuneration = '1000' if remuneration.nil? || remuneration.empty?
+    remuneration = MINIMUM_REM.to_s if remuneration.nil? || remuneration.empty?
 
     return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
 
