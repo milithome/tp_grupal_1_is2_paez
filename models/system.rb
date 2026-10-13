@@ -53,14 +53,18 @@ class System
   private
 
   def valid_remuneration?(remuneration)
-    return true if remuneration.nil?
+    return true if remuneration.nil? || remuneration.empty?
 
-    return false if remuneration.to_f.zero? && ((remuneration.to_i >= 1000) || (remuneration.to_i <= 10_000))
+    return false if valid_number?(remuneration)
 
     remuneration = remuneration.to_i
     return false if (remuneration < 1000) || (remuneration > 10_000)
 
     true
+  end
+
+  def valid_number?(remuneration)
+    remuneration.to_f.zero? && ((remuneration.to_i >= 1000) || (remuneration.to_i <= 10_000))
   end
 
   def empty_fields?(application_params)
@@ -80,14 +84,14 @@ class System
 
   def save_and_notify(job_offer, application_params)
     application = build_application(job_offer, application_params)
+    remuneration = application_params[:intended_remuneration]
 
-    application_params[:intended_remuneration] = '1000' if application_params[:intended_remuneration].nil?
+    remuneration = '1000' if remuneration.nil? || remuneration.empty?
 
     return { status: :save_failed, job_offer: } unless @job_application_repository.save(application)
 
-    @notification_sender.call(application, application_params[:cv_link], application_params[:intended_remuneration])
-    @notification_sender.send_cv(application_params[:cv_link], job_offer.owner.email, application,
-                                 application_params[:intended_remuneration])
+    @notification_sender.call(application, application_params[:cv_link], remuneration)
+    @notification_sender.send_cv(application_params[:cv_link], job_offer.owner.email, application, remuneration)
 
     { status: :success, application: }
   end
