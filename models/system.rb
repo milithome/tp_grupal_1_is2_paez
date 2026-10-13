@@ -55,7 +55,7 @@ class System
   def valid_remuneration?(remuneration)
     return true if remuneration.nil?
 
-    return false unless remuneration.to_f.zero?
+    return false if remuneration.to_f.zero? && ((remuneration.to_i >= 1000) || (remuneration.to_i <= 10_000))
 
     remuneration = remuneration.to_i
     return false if (remuneration < 1000) || (remuneration > 10_000)

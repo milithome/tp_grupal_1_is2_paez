@@ -146,6 +146,14 @@ describe System do
       application_params = valid_params_with_rem('@')
       expect(apply_to_offer(application_params)).to include(status: :invalid_remuneration)
     end
+
+    it 'sends the application email with remuneration' do
+      application_params = valid_params_with_rem('5000')
+      job_application = stub_application_creation
+      expect(notification_sender).to receive(:call).with(job_application, nil, '5000')
+      expect(notification_sender).to receive(:send_cv).with(nil, 'Offerer@test.com', job_application, '5000')
+      expect(apply_to_offer(application_params)).to include(status: :success)
+    end
   end
 
   def allow_multiple_history_entrys_on_double
@@ -168,6 +176,25 @@ describe System do
 
   def owner
     instance_double(User, id: 1, email: 'Offerer@test.com')
+  end
+
+  def stub_application_creation
+    job_application = instance_double(JobApplication)
+
+    allow(JobApplication).to receive(:create_for)
+      .with(
+        {
+          applicant_name: 'John',
+          applicant_surname: 'Smith',
+          applicant_birthdate: '2005-08-09',
+          applicant_email: 'applicant@test.com',
+          job_offer:
+        },
+        current_date: date_provider.today
+      )
+      .and_return(job_application)
+
+    job_application
   end
 
   def create_application(offer_title, current_date: nil)
