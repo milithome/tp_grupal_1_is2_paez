@@ -1,4 +1,3 @@
-@wip
 Feature: Intended remuneration
   In order to set my salary expectations for a job
   As an applicant

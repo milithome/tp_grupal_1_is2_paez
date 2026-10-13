@@ -5,7 +5,8 @@ APPLICATION_ERROR_MESSAGES = {
   invalid_email: 'The email entered is invalid.',
   invalid_birthdate: 'Date of birth must use YYYY-MM-DD format.',
   underage: 'Applicants must be at least 18 years old.',
-  invalid_application: 'Could not process the application.'
+  invalid_application: 'Could not process the application.',
+  invalid_remuneration: 'Intended remuneration must be between 1000 and 10000 USD.'
 }.freeze
 
 JobVacancy::App.controllers :job_offers do
