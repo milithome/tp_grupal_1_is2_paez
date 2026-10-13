@@ -3,11 +3,7 @@ Job Vacancy Board
 
 You have applied to the following offer:
 
-* Title: <%= job_offer.title %>
-* Location: <%= job_offer.location %>
-* Description: <%= job_offer.description %>
-* Your intended remuneration: <%= remuneration %>
-
+<%= partial 'job_info', locals: {subject: 'Your', job_offer: job_offer, remuneration: remuneration}, engine: :erb %>
 <% unless cv_link.nil? || cv_link.to_s.strip.empty? %>
   You can see the resume on: <%= cv_link %>
 <% end %>

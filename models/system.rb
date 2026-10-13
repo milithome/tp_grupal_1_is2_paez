@@ -19,7 +19,11 @@ class System
 
     return { status: :empty_fields, job_offer: } if empty_fields?(application_params)
     return { status: :already_applied, job_offer: } if already_applied?(application_params, job_offer)
-    return { status: :invalid_remuneration, job_offer: } unless valid_remuneration?(application_params[:intended_remuneration])
+
+    unless valid_remuneration?(application_params[:intended_remuneration])
+      return { status: :invalid_remuneration,
+               job_offer: }
+    end
 
     save_and_notify(job_offer, application_params)
   rescue ActiveModel::ValidationError => e
@@ -60,8 +64,7 @@ class System
 
     return false if valid_number?(remuneration)
 
-    remuneration = remuneration.to_i
-    return false if (remuneration < MINIMUM_REM) || (remuneration > MAXIMUM_REM)
+    return false if (remuneration.to_i < MINIMUM_REM) || (remuneration.to_i > MAXIMUM_REM)
 
     true
   end
