@@ -40,6 +40,7 @@ class JobOfferRepository < BaseRepository
       exp_years: offer.exp_years,
       description: offer.description,
       is_active: offer.is_active,
+      is_completed: offer.is_completed,
       user_id: offer.owner&.id || offer.user_id
     }
   end

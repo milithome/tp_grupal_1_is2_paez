@@ -50,6 +50,22 @@ describe JobOfferRepository do
       persisted_offer = repository.find(offer.id)
       expect(persisted_offer.exp_years).to eq offer.exp_years
     end
+
+    it 'defaults to not completed when saved' do
+      offer = offer_with_experience
+      repository.save(offer)
+
+      persisted_offer = repository.find(offer.id)
+      expect(persisted_offer.is_completed).to be false
+    end
+
+    it 'preserves the completed state' do
+      offer = offer_with_experience
+      offer.complete
+      repository.save(offer)
+      expect(repository.find(offer.id).is_completed).to be true
+      expect(repository.find(offer.id).is_active).to be false
+    end
   end
 
   def offer_with_experience
