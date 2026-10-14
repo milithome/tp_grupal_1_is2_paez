@@ -26,7 +26,7 @@ Rule: Validate the rest of the actions
   Scenario: US1-03 Completed offer can be deleted
     When I mark the offer as completed
     And I delete it
-    Then the offer should be removed successfully
+    Then I should not see "Web Programmer" in my offers list
 
   @wip
   Scenario: US1-04 Completed offer cannot be edited or reactivated
