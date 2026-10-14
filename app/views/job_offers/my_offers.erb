@@ -5,7 +5,7 @@
 		<th>Location</th>
 		<th>Required Experience</th>
 		<th>Description</th>
-		<th>Is active</th>
+		<th>Status</th>
 		<th>Actions</th>
 	</tr>
 	<% @offers.each do | offer| %>
@@ -30,9 +30,14 @@
 			<%= offer.description %>
 		</td>		
 		<td>
-			<%= offer.is_active %>
-		</td>		
-
+			<% if offer.is_completed %>
+				<%= "Completed" %>
+			<% elsif offer.is_active %>
+				<%= "Active" %>
+			<% else %>
+				<%= "Inactive" %>
+			<% end %>
+		</td>
 		<td>
 			<%= link_to 'Applicants', url_for(:job_offers, :applicants, :offer_id => offer.id), :class => "btn btn-primary" %>
 			<% if not offer.is_completed %>
