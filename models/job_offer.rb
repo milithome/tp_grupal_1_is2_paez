@@ -3,7 +3,7 @@ class JobOffer
 
   attr_accessor :id, :user, :user_id, :title,
                 :location, :description, :is_active,
-                :exp_years,
+                :is_completed, :exp_years,
                 :updated_on, :created_on
 
   validates :title, presence: true
@@ -16,6 +16,7 @@ class JobOffer
     @exp_years = data[:exp_years]
     @description = data[:description]
     @is_active = data[:is_active]
+    @is_completed = data.fetch(:is_completed, false)
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
     @user_id = data[:user_id]
@@ -31,11 +32,16 @@ class JobOffer
   end
 
   def activate
-    self.is_active = true
+    self.is_active = true unless is_completed
   end
 
   def deactivate
     self.is_active = false
+  end
+
+  def complete
+    self.is_active = false
+    self.is_completed = true
   end
 
   def old_offer?

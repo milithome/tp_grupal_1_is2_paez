@@ -47,4 +47,44 @@ describe JobOffer do
       offer_with_exp_years(exp_years)
     end
   end
+
+  describe '#complete' do
+    it 'should default to not completed' do
+      job_offer = described_class.new(title: 'Web Programmer')
+      expect(job_offer.is_completed).to be false
+    end
+
+    it 'should deactivate and complete the offer' do
+      job_offer = described_class.new(title: 'Web Programmer', is_active: true, is_completed: false)
+      job_offer.complete
+
+      expect(job_offer.is_active).to be false
+      expect(job_offer.is_completed).to be true
+    end
+  end
+
+  describe '#activate' do
+    it 'should activate an incomplete offer' do
+      job_offer = described_class.new(title: 'Web Programmer', is_active: false, is_completed: false)
+      job_offer.activate
+
+      expect(job_offer.is_active).to be true
+    end
+
+    it 'should not activate a completed offer' do
+      job_offer = described_class.new(title: 'Web Programmer', is_active: false, is_completed: true)
+      job_offer.activate
+
+      expect(job_offer.is_active).to be false
+    end
+  end
+
+  describe '#deactivate' do
+    it 'should deactivate an active offer' do
+      job_offer = described_class.new(title: 'Web Programmer', is_active: true, is_completed: false)
+      job_offer.deactivate
+
+      expect(job_offer.is_active).to be false
+    end
+  end
 end
