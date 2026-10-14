@@ -119,8 +119,9 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
-  post :complete, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+  put :complete, with: :offer_id do
+    repository = JobOfferRepository.new
+    @job_offer = repository.find(params[:offer_id])
     @job_offer.complete
 
     if repository.save(@job_offer)

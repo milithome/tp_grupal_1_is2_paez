@@ -35,17 +35,22 @@
 
 		<td>
 			<%= link_to 'Applicants', url_for(:job_offers, :applicants, :offer_id => offer.id), :class => "btn btn-primary" %>
-			<%= link_to 'Edit', url_for(:job_offers, :edit, :offer_id => offer.id), :class => "btn btn-primary" %>
+			<% if not offer.is_completed %>
+				<%= link_to 'Edit', url_for(:job_offers, :edit, :offer_id => offer.id), :class => "btn btn-primary" %>
+			<% end %>
 			<%- form_tag url(:job_offers, :destroy, :offer_id => offer.id), :method => :delete, :style => 'display:inline' do %>
                 <button type='submit' title="Delete offer" rel='tooltip' class="btn btn-secondary" >Delete
                 </button>
 			<% end %>
-       <% if not offer.is_active %>
+			<% if not offer.is_active and not offer.is_completed %>
 				<%- form_tag url(:job_offers, :activate, :offer_id => offer.id), :method => :put, :style => 'display:inline' do %>
-	                <button type='submit' title="Activate offer" rel='tooltip' class="btn btn-secondary" >Activate
-	                </button>
-	       <% end %>
-       <% end %>
+								<button type='submit' title="Activate offer" rel='tooltip' class="btn btn-secondary" >Activate
+								</button>
+				<% end %>
+			<% end %>
+			<% if offer.is_active and not offer.is_completed %>
+				<%= link_to 'Mark as completed', url_for(:job_offers, :complete, :offer_id => offer.id), :class => "btn btn-success" %>
+			<% end %>
 		</td>	
 	</tr>
 

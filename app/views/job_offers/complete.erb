@@ -1,0 +1,8 @@
+<h1>Complete '<%= @job_offer.title %>' Offer</h1>
+<% form_tag url(:job_offers, :complete, :offer_id => @job_offer.id), :method => :put do %>
+  <p>Completed offers will not accept any more applications. You won't be able to edit or activate it again.</p>
+  <p>Mark this offer as completed?</p>
+
+  <button type="submit" class="btn btn-secondary" id="saveButton">Confirm</button>
+  <%= link_to 'Cancel', url_for(:job_offers, :my), :class => "btn btn-secondary", :id => 'cancelButton' %>
+<% end %>
