@@ -1,5 +1,5 @@
 When('I press the button Complete') do
-  click_button('Complete')
+  click_link 'Mark as completed'
 end
 
 When('I confirm the operation') do
@@ -7,12 +7,12 @@ When('I confirm the operation') do
 end
 
 When('I mark the offer as completed') do
-  click_button('Complete')
+  click_link 'Mark as completed'
   click_button('Confirm')
 end
 
 When('I cancel the operation') do
-  click_button('Cancel')
+  click_link 'Cancel'
 end
 
 Then('the offer is marked as completed') do
