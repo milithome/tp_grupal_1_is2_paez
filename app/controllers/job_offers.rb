@@ -36,6 +36,11 @@ JobVacancy::App.controllers :job_offers do
     render 'job_offers/edit'
   end
 
+  get :complete, with: :offer_id do
+    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
+    render 'job_offers/complete'
+  end
+
   get :applicants, with: :offer_id do
     system = System.new(JobOfferRepository.new, JobApplicationRepository.new, NotificationSender.new,
                         JobVacancy::App.settings.date_provider)
@@ -60,7 +65,7 @@ JobVacancy::App.controllers :job_offers do
     end
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
     @job_application = JobApplicationForm.new
-    # TODO: validate the current user is the owner of the offer
+
     render 'job_offers/apply'
   end
 
@@ -112,6 +117,19 @@ JobVacancy::App.controllers :job_offers do
     @errors = e.model.errors
     flash.now[:error] = 'Please review the errors'
     render 'job_offers/edit'
+  end
+
+  post :complete, with: :offer_id do
+    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    @job_offer.complete
+
+    if repository.save(@job_offer)
+      flash[:success] = "Offer '#{@job_offer.title}' marked as completed"
+    else
+      flash[:error] = 'Operation failed'
+    end
+
+    redirect '/job_offers/my'
   end
 
   put :activate, with: :offer_id do
